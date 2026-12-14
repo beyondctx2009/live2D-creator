@@ -65,4 +65,6 @@ Skill 和脚本使用 [MIT 许可](LICENSE)，不涵盖角色图像。[动图署
 
 ## 致谢
 
-感谢 [PhotoCraft](https://github.com/storytold/photocraft) 和 [PSD2Live](https://github.com/tsunehimatoi/psd2live) 的开发者提供拆分图层、绑定和导出工具，也感谢 lmy414 在 [ai-chan-sheets](https://github.com/lmy414/ai-chan-sheets) 整理了四款示例使用的原始立绘。
+- [PSD2Live](https://github.com/tsunehimatoi/psd2live) — Live2D 自动绑定与模型导出
+- [PhotoCraft](https://github.com/storytold/photocraft) — PSD 编辑与图层拆分
+- [ai-chan-sheets](https://github.com/lmy414/ai-chan-sheets) — 四款示例的原始立绘

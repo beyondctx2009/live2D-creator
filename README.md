@@ -65,4 +65,6 @@ Bring your own artwork, software, and any required service accounts. Test tracki
 
 ## Acknowledgments
 
-Thank you to the maintainers of [PhotoCraft](https://github.com/storytold/photocraft) and [PSD2Live](https://github.com/tsunehimatoi/psd2live) for the tools we used to build the demo models, and to lmy414 for collecting the source illustrations in [ai-chan-sheets](https://github.com/lmy414/ai-chan-sheets).
+- [PSD2Live](https://github.com/tsunehimatoi/psd2live) — Automatic Live2D rigging and model export
+- [PhotoCraft](https://github.com/storytold/photocraft) — PSD editing and layer separation
+- [ai-chan-sheets](https://github.com/lmy414/ai-chan-sheets) — Source illustrations for the four previews

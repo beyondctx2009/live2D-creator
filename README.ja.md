@@ -65,4 +65,6 @@
 
 ## 謝辞
 
-サンプル制作に使用した [PhotoCraft](https://github.com/storytold/photocraft) と [PSD2Live](https://github.com/tsunehimatoi/psd2live) の開発者の皆さま、そして 4 体の元イラストを [ai-chan-sheets](https://github.com/lmy414/ai-chan-sheets) にまとめてくださった lmy414 さんに感謝します。
+- [PSD2Live](https://github.com/tsunehimatoi/psd2live) — Live2D の自動リギングとモデルの書き出し
+- [PhotoCraft](https://github.com/storytold/photocraft) — PSD の編集とレイヤーの分割
+- [ai-chan-sheets](https://github.com/lmy414/ai-chan-sheets) — プレビュー 4 体の元イラスト
