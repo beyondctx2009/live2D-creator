@@ -1,0 +1,4 @@
+interface:
+  display_name: "live2D-creator"
+  short_description: "從自備立繪或文字生圖開始，選擇拆件細緻度並製作 VTube Studio 模型"
+  default_prompt: "請用 $live2d-creator 幫我製作 VTube Studio 模型，先確認立繪來源和細緻度。"

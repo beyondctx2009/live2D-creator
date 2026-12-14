@@ -1,0 +1,5 @@
+*.zip
+*.moc3
+*.cmo3
+*.psd
+__pycache__/
