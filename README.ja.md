@@ -47,12 +47,22 @@
 
 通常のチャットでは、繁体字中国語で書かれた[スキルの指示書](skills/live2d-creator/SKILL.md)と[制作ガイド](skills/live2d-creator/references/production.md)を添付して、パーツ分けの計画を日本語で依頼できます。実際にモデルを書き出すには、ファイルにアクセスでき、制作ツールを実行できる環境が必要です。
 
+## 工程ごとに必要なソフトウェア
+
+付属のスクリプトで PSD のレイヤーを分割する場合は [PhotoCraft](https://github.com/storytold/photocraft) の CLI を、自動リギングと書き出しには [PSD2Live](https://github.com/tsunehimatoi/psd2live) をインストールしてください。すでに完了した工程は省略できます。
+
+手作業での微調整には [Live2D Cubism Editor](https://www.live2d.com/en/cubism/download/editor/) を使用できます。カメラによるトラッキングとホットキーの動作確認には [VTube Studio](https://denchisoft.com/) をインストールしてください。
+
 ## 付属ツール
 
 | ツール | 必要な環境 | 用途 |
 | --- | --- | --- |
-| [split.ps1](skills/live2d-creator/scripts/split.ps1) | PowerShell 7 と PhotoCraft CLI | キャラクターに合わせて指定した多角形の選択範囲で PSD のレイヤーを分割 |
-| [Export.java](skills/live2d-creator/scripts/Export.java) | Windows 版 PSD2Live 3.8.3 と互換性のある JDK | ベースモデルを書き出し、編集用プロジェクトで動きを調整 |
+| [split.ps1](skills/live2d-creator/scripts/split.ps1) | PowerShell 7 と [PhotoCraft](https://github.com/storytold/photocraft) CLI | キャラクターに合わせて指定した多角形の選択範囲で PSD のレイヤーを分割 |
+| [Export.java](skills/live2d-creator/scripts/Export.java) | Windows 版 [PSD2Live](https://github.com/tsunehimatoi/psd2live) 3.8.3 と互換性のある JDK | ベースモデルを書き出し、編集用プロジェクトで動きを調整 |
 | [vts.py](skills/live2d-creator/scripts/vts.py) | Python 3.10 以降の標準ライブラリ | ファイルの参照先を確認し、実行に必要なデータを ZIP にまとめる |
 
 素材、ソフトウェア、必要なサービスのアカウントは各自でご用意ください。パッケージ化した後は、VTube Studio でトラッキング、ホットキー、物理演算の動作を確認してください。
+
+## 謝辞
+
+サンプル制作に使用した [PhotoCraft](https://github.com/storytold/photocraft) と [PSD2Live](https://github.com/tsunehimatoi/psd2live) の開発者の皆さま、そして 4 体の元イラストを [ai-chan-sheets](https://github.com/lmy414/ai-chan-sheets) にまとめてくださった lmy414 さんに感謝します。

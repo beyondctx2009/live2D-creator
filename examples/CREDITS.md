@@ -16,3 +16,7 @@ beyondctx2009 adapted the illustrations into upper-body Live2D models, separated
 The whale character is based on [溟月 by 上善无形](https://b23.tv/Kn7yvnF), adapted by ZipZipPipe. See the [artist’s whale credit and license statement](https://www.bilibili.com/video/BV1tE9XBbErS/). The whale preview is shared under [CC BY-NC-SA 4.0](https://creativecommons.org/licenses/by-nc-sa/4.0/). Credit the creators, indicate changes, use it only for noncommercial purposes and share adaptations under the same license.
 
 For the other three previews, the animation contributions are also offered under CC BY-NC-SA 4.0 to the extent the contributor holds those rights. No additional rights to the underlying artwork or brand names are granted.
+
+## Acknowledgments
+
+Thanks to the [PhotoCraft](https://github.com/storytold/photocraft) team for the PSD tools, the [PSD2Live](https://github.com/tsunehimatoi/psd2live) team for automatic rigging and export, and lmy414 for organizing the original artwork in [ai-chan-sheets](https://github.com/lmy414/ai-chan-sheets).

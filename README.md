@@ -47,12 +47,22 @@ If your artwork is complete, skip image generation. For a new design or missing 
 
 In a regular chat, attach the [skill instructions](skills/live2d-creator/SKILL.md) and [production guide](skills/live2d-creator/references/production.md), both written in Traditional Chinese, and ask the assistant to work in English. A chat can help plan the layers. Exporting a working model requires file access and the relevant production tools.
 
+## Software for each step
+
+For the bundled scripts, install the [PhotoCraft](https://github.com/storytold/photocraft) CLI to separate PSD layers and [PSD2Live](https://github.com/tsunehimatoi/psd2live) to rig and export the model. You can skip either step if you already have its output.
+
+Use [Live2D Cubism Editor](https://www.live2d.com/en/cubism/download/editor/) to refine a model by hand. Install [VTube Studio](https://denchisoft.com/) to try the exported avatar with camera tracking and hotkeys.
+
 ## Included tools
 
 | Tool | Requirements | Purpose |
 | --- | --- | --- |
-| [split.ps1](skills/live2d-creator/scripts/split.ps1) | PowerShell 7 and PhotoCraft CLI | Split PSD layers using polygons drawn for your character |
-| [Export.java](skills/live2d-creator/scripts/Export.java) | PSD2Live 3.8.3 on Windows and a compatible JDK | Export a base model for further rigging in the editable project |
+| [split.ps1](skills/live2d-creator/scripts/split.ps1) | PowerShell 7 and [PhotoCraft](https://github.com/storytold/photocraft) CLI | Split PSD layers using polygons drawn for your character |
+| [Export.java](skills/live2d-creator/scripts/Export.java) | [PSD2Live](https://github.com/tsunehimatoi/psd2live) 3.8.3 on Windows and a compatible JDK | Export a base model for further rigging in the editable project |
 | [vts.py](skills/live2d-creator/scripts/vts.py) | Python 3.10+ standard library | Check file references and package the runtime assets as a ZIP |
 
 Bring your own artwork, software, and any required service accounts. Test tracking, hotkeys, and physics in VTube Studio after packaging.
+
+## Acknowledgments
+
+Thank you to the maintainers of [PhotoCraft](https://github.com/storytold/photocraft) and [PSD2Live](https://github.com/tsunehimatoi/psd2live) for the tools we used to build the demo models, and to lmy414 for collecting the source illustrations in [ai-chan-sheets](https://github.com/lmy414/ai-chan-sheets).

@@ -47,12 +47,22 @@ Skill 和腳本採用 [MIT 授權](LICENSE)，不涵蓋角色圖像。[動圖署
 
 在一般聊天介面，也可以附上繁體中文的 [Skill 指令](skills/live2d-creator/SKILL.md) 和[製作手冊](skills/live2d-creator/references/production.md)，請助手依照內容規劃拆件。要匯出可載入的模型，執行環境還需要檔案存取權限及對應的製作工具。
 
+## 製作工具與安裝
+
+使用隨附腳本拆分 PSD 圖層時，請安裝 [PhotoCraft](https://github.com/storytold/photocraft) CLI。自動綁定與匯出模型時，請安裝 [PSD2Live](https://github.com/tsunehimatoi/psd2live)。已有該步驟的成品就能跳過。
+
+手動微調綁定可用 [Live2D Cubism Editor](https://www.live2d.com/en/cubism/download/editor/)。要實測攝影機追蹤與快捷鍵，請安裝 [VTube Studio](https://denchisoft.com/)。
+
 ## 隨附工具
 
 | 工具 | 執行環境 | 用途 |
 | --- | --- | --- |
-| [split.ps1](skills/live2d-creator/scripts/split.ps1) | PowerShell 7 和 PhotoCraft CLI | 依照為角色繪製的多邊形選區拆分 PSD 圖層 |
-| [Export.java](skills/live2d-creator/scripts/Export.java) | Windows 版 PSD2Live 3.8.3 和相容的 JDK | 匯出基礎模型，供後續在可編輯專案中細修綁定 |
+| [split.ps1](skills/live2d-creator/scripts/split.ps1) | PowerShell 7 和 [PhotoCraft](https://github.com/storytold/photocraft) CLI | 依照為角色繪製的多邊形選區拆分 PSD 圖層 |
+| [Export.java](skills/live2d-creator/scripts/Export.java) | Windows 版 [PSD2Live](https://github.com/tsunehimatoi/psd2live) 3.8.3 和相容的 JDK | 匯出基礎模型，供後續在可編輯專案中細修綁定 |
 | [vts.py](skills/live2d-creator/scripts/vts.py) | Python 3.10 以上的標準函式庫 | 檢查檔案引用，將執行所需的素材打包成 ZIP |
 
 請自備角色素材、軟體及需要的服務帳號。打包後請在 VTube Studio 實測追蹤、快捷鍵和物理效果。
+
+## 致謝
+
+感謝 [PhotoCraft](https://github.com/storytold/photocraft) 和 [PSD2Live](https://github.com/tsunehimatoi/psd2live) 的開發者提供拆件、綁定與匯出工具，也感謝 lmy414 在 [ai-chan-sheets](https://github.com/lmy414/ai-chan-sheets) 整理四款範例使用的原始立繪。
