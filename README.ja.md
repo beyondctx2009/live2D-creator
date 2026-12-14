@@ -12,7 +12,7 @@
 | [10 Gemini](https://github.com/lmy414/ai-chan-sheets/tree/main/%E5%8F%82%E8%80%83%E5%8E%9F%E5%9B%BE/10_Gemini%E5%A8%98) · 四つ星の猫娘 | [11 Claude](https://github.com/lmy414/ai-chan-sheets/tree/main/%E5%8F%82%E8%80%83%E5%8E%9F%E5%9B%BE/11_Claude%E5%A8%98_Anthropic) · オレンジ髪のお嬢様 |
 | ![10 Gemini 四つ星の猫娘](examples/StarCat.webp) | ![11 Claude オレンジ髪のお嬢様](examples/LadyClaude.webp) |
 
-元のイラストをパーツに分け、PhotoCraft と PSD2Live で 4 体の上半身モデルを制作しました。各モデルを Cubism Core に読み込み、あらかじめ設定した動きを 4 秒のループにしました。公開するのはプレビューのみです。
+4 点のプレビューアニメーションの制作に `gpt-6.3-astra` を使用しました。元のイラストをパーツに分け、PhotoCraft と PSD2Live で 4 体の上半身モデルを制作しました。各モデルを Cubism Core に読み込み、あらかじめ設定した動きを 4 秒のループにしました。公開するのはプレビューのみです。
 
 ## インストール
 

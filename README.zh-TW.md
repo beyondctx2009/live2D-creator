@@ -12,7 +12,7 @@
 | [10 Gemini](https://github.com/lmy414/ai-chan-sheets/tree/main/%E5%8F%82%E8%80%83%E5%8E%9F%E5%9B%BE/10_Gemini%E5%A8%98) · 四角星貓娘 | [11 Claude](https://github.com/lmy414/ai-chan-sheets/tree/main/%E5%8F%82%E8%80%83%E5%8E%9F%E5%9B%BE/11_Claude%E5%A8%98_Anthropic) · 橘髮大小姐 |
 | ![10 Gemini 四角星貓娘](examples/StarCat.webp) | ![11 Claude 橘髮大小姐](examples/LadyClaude.webp) |
 
-這四款半身 V 皮以原立繪拆件，使用 PhotoCraft 和 PSD2Live 製作。每段動圖都由 Cubism Core 載入匯出的模型，以預設動作渲染 4 秒循環。僅公開預覽。
+這四張範例動圖使用 `gpt-6.3-astra` 製作。這四款半身 V 皮以原立繪拆件，使用 PhotoCraft 和 PSD2Live 製作。每段動圖都由 Cubism Core 載入匯出的模型，以預設動作渲染 4 秒循環。僅公開預覽。
 
 ## 安裝
 

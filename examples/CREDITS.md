@@ -11,7 +11,7 @@ The MIT license covers the Skill, scripts and documentation. The four WebP anima
 | StarCat.webp | 10 Gemini · 原图_立绘_四角星猫耳.jpg | Cat ears and floating stars |
 | LadyClaude.webp | 11 Claude · 原图_立绘_橘发持书.jpg | Book and hand movement |
 
-beyondctx2009 adapted the illustrations into upper-body Live2D models, separated parts, added eyelid and mouth poses, animated the meshes and rendered the loops against new backgrounds. These unofficial previews use scripted inputs.
+beyondctx2009 used `gpt-6.3-astra` to create the four animated previews. beyondctx2009 adapted the illustrations into upper-body Live2D models, separated parts, added eyelid and mouth poses, animated the meshes and rendered the loops against new backgrounds. These unofficial previews use scripted inputs.
 
 The whale character is based on [溟月 by 上善无形](https://b23.tv/Kn7yvnF), adapted by ZipZipPipe. See the [artist’s whale credit and license statement](https://www.bilibili.com/video/BV1tE9XBbErS/). The whale preview is shared under [CC BY-NC-SA 4.0](https://creativecommons.org/licenses/by-nc-sa/4.0/). Credit the creators, indicate changes, use it only for noncommercial purposes and share adaptations under the same license.
 

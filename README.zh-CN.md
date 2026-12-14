@@ -12,7 +12,7 @@
 | [10 Gemini](https://github.com/lmy414/ai-chan-sheets/tree/main/%E5%8F%82%E8%80%83%E5%8E%9F%E5%9B%BE/10_Gemini%E5%A8%98) · 四角星猫娘 | [11 Claude](https://github.com/lmy414/ai-chan-sheets/tree/main/%E5%8F%82%E8%80%83%E5%8E%9F%E5%9B%BE/11_Claude%E5%A8%98_Anthropic) · 橘发大小姐 |
 | ![10 Gemini 四角星猫娘](examples/StarCat.webp) | ![11 Claude 橘发大小姐](examples/LadyClaude.webp) |
 
-这四款半身模型用原立绘拆分图层，通过 PhotoCraft 和 PSD2Live 制作。每段动图都由 Cubism Core 加载导出的模型，用预设动作渲染 4 秒循环。仅公开预览。
+这四张示例动图使用 `gpt-6.3-astra` 制作。这四款半身模型用原立绘拆分图层，通过 PhotoCraft 和 PSD2Live 制作。每段动图都由 Cubism Core 加载导出的模型，用预设动作渲染 4 秒循环。仅公开预览。
 
 ## 安装
 

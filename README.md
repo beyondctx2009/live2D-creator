@@ -12,7 +12,7 @@ Create or upgrade a Live2D avatar for **VTube Studio** from a character illustra
 | [10 Gemini](https://github.com/lmy414/ai-chan-sheets/tree/main/%E5%8F%82%E8%80%83%E5%8E%9F%E5%9B%BE/10_Gemini%E5%A8%98) · Star cat | [11 Claude](https://github.com/lmy414/ai-chan-sheets/tree/main/%E5%8F%82%E8%80%83%E5%8E%9F%E5%9B%BE/11_Claude%E5%A8%98_Anthropic) · Lady Claude |
 | ![10 Gemini Star cat](examples/StarCat.webp) | ![11 Claude Lady Claude](examples/LadyClaude.webp) |
 
-These four upper-body models were built from the supplied illustrations with PhotoCraft and PSD2Live. Each loop shows four seconds of scripted motion rendered from the exported model with Cubism Core. Only the previews are published.
+We used `gpt-6.3-astra` to create these four animated previews. These four upper-body models were built from the supplied illustrations with PhotoCraft and PSD2Live. Each loop shows four seconds of scripted motion rendered from the exported model with Cubism Core. Only the previews are published.
 
 ## Install
 
