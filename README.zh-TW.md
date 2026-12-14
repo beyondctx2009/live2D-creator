@@ -14,15 +14,15 @@
 
 這四款半身 V 皮以原立繪拆件，使用 PhotoCraft 和 PSD2Live 製作。每段動圖都由 Cubism Core 載入匯出的模型，以預設動作渲染 4 秒循環。僅公開預覽。
 
-原圖來自 [lmy414/ai-chan-sheets](https://github.com/lmy414/ai-chan-sheets) · 原畫 [ZipZipPipe](https://space.bilibili.com/4168597) · 鯨魚娘原型 上善无形
-
-Skill 和腳本採用 [MIT 授權](LICENSE)，不涵蓋角色圖像。[動圖署名與使用條件](examples/CREDITS.md)
-
 ## 安裝
 
-1. 下載並解壓縮儲存庫 ZIP，或用 Git 複製儲存庫。
-2. 將 [skills/live2d-creator](skills/live2d-creator) 整個資料夾複製到 AI 助手的技能目錄，保留資料夾名稱和內部結構。
-3. 使用 Codex 時，個人安裝後應看到 `~/.agents/skills/live2d-creator/SKILL.md`。只在單一專案使用時，放在該專案的 `.agents/skills/live2d-creator/SKILL.md`。開啟新工作階段後，用 `$live2d-creator` 呼叫。
+將這段話貼給能在你電腦上安裝技能的 Agent。
+
+```text
+請從以下網址為我的使用者帳號安裝 live2d-creator 技能。
+https://github.com/beyondctx2009/live2D-creator/tree/main/skills/live2d-creator
+請確認整個技能資料夾已安裝完成，並告訴我如何呼叫。
+```
 
 ## 使用範例
 
@@ -68,3 +68,9 @@ Skill 和腳本採用 [MIT 授權](LICENSE)，不涵蓋角色圖像。[動圖署
 - [PSD2Live](https://github.com/tsunehimatoi/psd2live) — Live2D 自動綁定與模型匯出
 - [PhotoCraft](https://github.com/storytold/photocraft) — PSD 編輯與圖層拆分
 - [ai-chan-sheets](https://github.com/lmy414/ai-chan-sheets) — 四款範例的原始立繪
+
+## 授權
+
+Skill、腳本與文件採用 [MIT 授權](LICENSE)。範例圖片與動圖另有[署名及使用條件](examples/CREDITS.md)。
+
+原圖來自 [lmy414/ai-chan-sheets](https://github.com/lmy414/ai-chan-sheets) · 原畫 [ZipZipPipe](https://space.bilibili.com/4168597) · 鯨魚娘原型 上善无形

@@ -14,15 +14,15 @@
 
 元のイラストをパーツに分け、PhotoCraft と PSD2Live で 4 体の上半身モデルを制作しました。各モデルを Cubism Core に読み込み、あらかじめ設定した動きを 4 秒のループにしました。公開するのはプレビューのみです。
 
-元画像 [lmy414/ai-chan-sheets](https://github.com/lmy414/ai-chan-sheets) · 原画 [ZipZipPipe](https://space.bilibili.com/4168597) · クジラ娘の原案 上善无形
-
-スキルとスクリプトには [MIT ライセンス](LICENSE) が適用されます。キャラクター画像は対象外です。[クレジットと利用条件](examples/CREDITS.md)
-
 ## インストール
 
-1. リポジトリの ZIP をダウンロードして展開するか、Git でクローンします。
-2. [skills/live2d-creator](skills/live2d-creator) フォルダーを丸ごと、お使いの AI アシスタントのスキルディレクトリにコピーします。フォルダー名と内部構成はそのままにしてください。
-3. Codex で個人用に使う場合は、`~/.agents/skills/live2d-creator/SKILL.md` があることを確認します。特定のプロジェクトだけで使う場合は、プロジェクト内の `.agents/skills/live2d-creator/SKILL.md` に配置します。新しいセッションを開き、`$live2d-creator` で呼び出します。
+パソコンにスキルをインストールできるエージェントに、次の文章を貼り付けてください。
+
+```text
+以下のフォルダーから live2d-creator をユーザー単位でインストールしてください。
+https://github.com/beyondctx2009/live2D-creator/tree/main/skills/live2d-creator
+フォルダーの中身がすべてそろっていることを確認し、スキルの呼び出し方を教えてください。
+```
 
 ## 依頼の例
 
@@ -68,3 +68,9 @@
 - [PSD2Live](https://github.com/tsunehimatoi/psd2live) — Live2D の自動リギングとモデルの書き出し
 - [PhotoCraft](https://github.com/storytold/photocraft) — PSD の編集とレイヤーの分割
 - [ai-chan-sheets](https://github.com/lmy414/ai-chan-sheets) — プレビュー 4 体の元イラスト
+
+## ライセンス
+
+スキル、スクリプト、ドキュメントには [MIT ライセンス](LICENSE) が適用されます。サンプル画像とアニメーションには[別のクレジットと利用条件](examples/CREDITS.md)があります。
+
+元画像 [lmy414/ai-chan-sheets](https://github.com/lmy414/ai-chan-sheets) · 原画 [ZipZipPipe](https://space.bilibili.com/4168597) · クジラ娘の原案 上善无形

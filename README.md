@@ -14,15 +14,15 @@ Create or upgrade a Live2D avatar for **VTube Studio** from a character illustra
 
 These four upper-body models were built from the supplied illustrations with PhotoCraft and PSD2Live. Each loop shows four seconds of scripted motion rendered from the exported model with Cubism Core. Only the previews are published.
 
-Source illustrations [lmy414/ai-chan-sheets](https://github.com/lmy414/ai-chan-sheets) · Artwork by [ZipZipPipe](https://space.bilibili.com/4168597) · Original whale character by 上善无形
-
-The Skill and scripts use the [MIT License](LICENSE). The character art is excluded. [Preview credits and terms](examples/CREDITS.md)
-
 ## Install
 
-1. Download and extract the repository ZIP, or clone the repository.
-2. Copy the entire [skills/live2d-creator](skills/live2d-creator) folder into your agent’s skills directory. Keep the folder name and its contents together.
-3. In Codex, check that the file is at `~/.agents/skills/live2d-creator/SKILL.md` for personal use or `.agents/skills/live2d-creator/SKILL.md` inside a single project. Start a new session and invoke `$live2d-creator`.
+Paste this request into an agent that can install skills on your computer.
+
+```text
+Install the live2d-creator skill for my user account from the folder below.
+https://github.com/beyondctx2009/live2D-creator/tree/main/skills/live2d-creator
+Verify that the full folder is installed and tell me how to invoke the skill.
+```
 
 ## Try a request
 
@@ -68,3 +68,9 @@ Bring your own artwork, software, and any required service accounts. Test tracki
 - [PSD2Live](https://github.com/tsunehimatoi/psd2live) — Automatic Live2D rigging and model export
 - [PhotoCraft](https://github.com/storytold/photocraft) — PSD editing and layer separation
 - [ai-chan-sheets](https://github.com/lmy414/ai-chan-sheets) — Source illustrations for the four previews
+
+## License
+
+The [MIT License](LICENSE) covers the Skill, scripts, and documentation. The preview artwork has [separate credits and terms](examples/CREDITS.md).
+
+Source illustrations [lmy414/ai-chan-sheets](https://github.com/lmy414/ai-chan-sheets) · Artwork by [ZipZipPipe](https://space.bilibili.com/4168597) · Original whale character by 上善无形
