@@ -44,10 +44,10 @@ https://github.com/beyondctx2009/live2D-creator/tree/main/skills/live2d-creator
 | 2 基础 | 40–80 | 半身聊天，左右眼独立开合、视线与呼吸 |
 | **3 标准** | **80–150** | **日常半身直播首选**，独立发束、身体跟随、配饰摆动和表情快捷键 |
 | 4 精细 | 150–300 | 面部特写、眼神光、牙齿和舌头、手势和衣物物理效果 |
-| 5 旗舰 | 300–500+ | 多套服装、发型或全身动作，需要额外测试切换和组合 |
+| 5 旗舰 | 300–500+ | 近景表演、大角度转头、五官联动与分段物理 |
 | 6 自定义 | 按范围估算 | 选择基础档位后局部加强，例如基础版搭配精细头发 |
 
-层数用于估算工作量，按导入 Cubism 的 PSD 有效图层计算。实际数量因角色而异，交付时会报告层数和各部位的动作测试结果。
+层数按单套角色估算。分别统计结构拆件和可动细节，另计替换手势与换装。升级前后用相同输入比较动作，不能只靠增加高光、物理组或参数提升档位。
 
 ## 立绘与图片生成
 
@@ -68,6 +68,7 @@ https://github.com/beyondctx2009/live2D-creator/tree/main/skills/live2d-creator
 | [split.ps1](skills/live2d-creator/scripts/split.ps1) | PowerShell 7 和 [PhotoCraft](https://github.com/storytold/photocraft) CLI | 根据为角色绘制的多边形选区拆分 PSD 图层 |
 | [Export.java](skills/live2d-creator/scripts/Export.java) | Windows 版 [PSD2Live](https://github.com/tsunehimatoi/psd2live) 3.8.3 和兼容的 JDK | 导出基础模型，后续可在可编辑的工程中细化绑定 |
 | [vts.py](skills/live2d-creator/scripts/vts.py) | Python 3.10 及以上版本的标准库 | 检查文件引用，将运行所需的资源打包成 ZIP |
+| [rig_audit.py](skills/live2d-creator/scripts/rig_audit.py) | Python 3.10 及以上版本的标准库 | 比较参数 ID、物理输出、追踪输入和可选的图层清单 |
 
 请自行准备角色素材、软件和所需的服务账号。打包后请在 VTube Studio 中测试跟踪、快捷键和物理效果。
 

@@ -44,10 +44,10 @@ If you haven’t picked a level, the agent reviews your artwork or concept, reco
 | 2 Basic | 40–80 | Talking avatars with independent eyes, gaze and breathing |
 | **3 Standard** | **80–150** | **Most waist-up streams** with separate hair locks, torso movement, swaying accessories and expression hotkeys |
 | 4 Detailed | 150–300 | Close-ups, eye highlights, teeth and tongue, hand gestures and clothing physics |
-| 5 Flagship | 300–500+ | Multiple outfits, hairstyles or full-body actions, with extra testing for combinations |
+| 5 Flagship | 300–500+ | Close-up performance, head turns, coordinated facial movement and layered physics |
 | 6 Custom | Varies | Choose a base and refine specific parts, such as detailed hair on a basic rig |
 
-These ranges help plan the work. Count usable layers in the PSD prepared for Cubism. The agent checks how each part moves and reports the actual count, which may vary with the design.
+Plan for one base look. Report structural parts and moving details separately, then list alternate gestures and outfits. Verify motion with matching inputs before and after an upgrade. Extra highlights, physics groups or parameters alone cannot establish a quality tier.
 
 ## Artwork and image generation
 
@@ -68,6 +68,7 @@ Use [Live2D Cubism Editor](https://www.live2d.com/en/cubism/download/editor/) to
 | [split.ps1](skills/live2d-creator/scripts/split.ps1) | PowerShell 7 and [PhotoCraft](https://github.com/storytold/photocraft) CLI | Split PSD layers using polygons drawn for your character |
 | [Export.java](skills/live2d-creator/scripts/Export.java) | [PSD2Live](https://github.com/tsunehimatoi/psd2live) 3.8.3 on Windows and a compatible JDK | Export a base model for further rigging in the editable project |
 | [vts.py](skills/live2d-creator/scripts/vts.py) | Python 3.10+ standard library | Check file references and package the runtime assets as a ZIP |
+| [rig_audit.py](skills/live2d-creator/scripts/rig_audit.py) | Python 3.10+ standard library | Compare parameter IDs, physics outputs, tracking inputs and optional layer inventories |
 
 Bring your own artwork, software, and any required service accounts. Test tracking, hotkeys, and physics in VTube Studio after packaging.
 

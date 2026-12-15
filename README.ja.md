@@ -44,10 +44,10 @@ https://github.com/beyondctx2009/live2D-creator/tree/main/skills/live2d-creator
 | 2 基本 | 40–80 | 雑談配信向け。左右の目の開閉、視線、呼吸 |
 | **3 標準** | **80–150** | **上半身を映す配信におすすめ**。髪束やアクセサリーの揺れ、上半身の追従、表情切り替えキー |
 | 4 詳細 | 150–300 | 顔のアップ、目のハイライト、歯や舌、手の仕草、衣装の物理演算 |
-| 5 最上位 | 300–500+ | 複数の衣装や髪型、全身動作。切り替えや組み合わせも検証 |
+| 5 最上位 | 300–500+ | 顔のアップ、大きな振り向き、表情の連動と多段の物理演算 |
 | 6 カスタム | 内容に応じて見積もり | 基本レベルで髪だけ細かく分けるなど、特定の部位を重点的に調整 |
 
-レイヤー数は作業量の目安です。Cubism に読み込む PSD の有効なレイヤーを数えます。実際の枚数はデザインによって変わり、納品時に各部位の動作確認結果とあわせて報告します。
+レイヤー数は基本衣装一着分の目安です。主要パーツと動く細部を分け、差し替え用の手や衣装は別に数えます。アップグレード前後の動きを同じ入力で比べます。ハイライトや物理グループ、パラメータの数だけでは品質を判定できません。
 
 ## 立ち絵と画像生成
 
@@ -68,6 +68,7 @@ https://github.com/beyondctx2009/live2D-creator/tree/main/skills/live2d-creator
 | [split.ps1](skills/live2d-creator/scripts/split.ps1) | PowerShell 7 と [PhotoCraft](https://github.com/storytold/photocraft) CLI | キャラクターに合わせて指定した多角形の選択範囲で PSD のレイヤーを分割 |
 | [Export.java](skills/live2d-creator/scripts/Export.java) | Windows 版 [PSD2Live](https://github.com/tsunehimatoi/psd2live) 3.8.3 と互換性のある JDK | ベースモデルを書き出し、編集用プロジェクトで動きを調整 |
 | [vts.py](skills/live2d-creator/scripts/vts.py) | Python 3.10 以降の標準ライブラリ | ファイルの参照先を確認し、実行に必要なデータを ZIP にまとめる |
+| [rig_audit.py](skills/live2d-creator/scripts/rig_audit.py) | Python 3.10 以降の標準ライブラリ | パラメータ ID、物理出力、トラッキング入力、任意のレイヤー一覧を比較 |
 
 素材、ソフトウェア、必要なサービスのアカウントは各自でご用意ください。パッケージ化した後は、VTube Studio でトラッキング、ホットキー、物理演算の動作を確認してください。
 
