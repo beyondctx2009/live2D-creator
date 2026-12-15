@@ -26,6 +26,8 @@ Verify that the full folder is installed and tell me how to invoke the skill.
 
 ## Try a request
 
+> $live2d-creator I’ll use this character for waist-up streams. Recommend a detail level and let me choose.
+
 > $live2d-creator Build a standard avatar from my illustration. Keep the glasses and the original skin tone.
 
 > $live2d-creator Design an original pastry chef with short hair. Use Gemini to generate the artwork and focus the detailed rig on hair and hand gestures.
@@ -34,12 +36,18 @@ Verify that the full folder is installed and tell me how to invoke the skill.
 
 ## Choose a detail level
 
-| Level | What moves |
-| --- | --- |
-| Basic | Blinking, gaze, speech, head turns, and breathing |
-| Standard | Adds separate hair locks, torso movement, accessory physics, and expression hotkeys |
-| Detailed | Adds pupils, catchlights, teeth, tongue, hair tips, arm joints, and clothing physics where applicable |
-| Custom | Choose a starting level and specify which parts to refine or keep |
+If you haven’t picked a level, the agent reviews your artwork or concept, recommends one level and explains why. Reply with a number or name, or say “choose for me.” You can leave the motion design to the agent.
+
+| Level | Estimated PSD layers | Best for |
+| --- | --- | --- |
+| 1 Simple | 20–40 | Quick prototypes with blinks, mouth movement and small head turns |
+| 2 Basic | 40–80 | Talking avatars with independent eyes, gaze and breathing |
+| **3 Standard** | **80–150** | **Most waist-up streams** with separate hair locks, torso movement, swaying accessories and expression hotkeys |
+| 4 Detailed | 150–300 | Close-ups, eye highlights, teeth and tongue, hand gestures and clothing physics |
+| 5 Flagship | 300–500+ | Multiple outfits, hairstyles or full-body actions, with extra testing for combinations |
+| 6 Custom | Varies | Choose a base and refine specific parts, such as detailed hair on a basic rig |
+
+These ranges help plan the work. Count usable layers in the PSD prepared for Cubism. The agent checks how each part moves and reports the actual count, which may vary with the design.
 
 ## Artwork and image generation
 
