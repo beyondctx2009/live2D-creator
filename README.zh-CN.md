@@ -69,6 +69,7 @@ https://github.com/beyondctx2009/live2D-creator/tree/main/skills/live2d-creator
 | [Export.java](skills/live2d-creator/scripts/Export.java) | Windows 版 [PSD2Live](https://github.com/tsunehimatoi/psd2live) 3.8.3 和兼容的 JDK | 导出基础模型，后续可在可编辑的工程中细化绑定 |
 | [vts.py](skills/live2d-creator/scripts/vts.py) | Python 3.10 及以上版本的标准库 | 检查文件引用，将运行所需的资源打包成 ZIP |
 | [rig_audit.py](skills/live2d-creator/scripts/rig_audit.py) | Python 3.10 及以上版本的标准库 | 比较参数 ID、物理输出、追踪输入和可选的图层清单 |
+| [seam_audit.py](skills/live2d-creator/scripts/seam_audit.py) | Python 3.10+ · Pillow · NumPy | 标记连续编号 PNG 中的硬边、疑似裂缝和突变，供[逐帧复查](skills/live2d-creator/references/seams.md) |
 
 请自行准备角色素材、软件和所需的服务账号。打包后请在 VTube Studio 中测试跟踪、快捷键和物理效果。
 

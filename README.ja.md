@@ -69,6 +69,7 @@ https://github.com/beyondctx2009/live2D-creator/tree/main/skills/live2d-creator
 | [Export.java](skills/live2d-creator/scripts/Export.java) | Windows 版 [PSD2Live](https://github.com/tsunehimatoi/psd2live) 3.8.3 と互換性のある JDK | ベースモデルを書き出し、編集用プロジェクトで動きを調整 |
 | [vts.py](skills/live2d-creator/scripts/vts.py) | Python 3.10 以降の標準ライブラリ | ファイルの参照先を確認し、実行に必要なデータを ZIP にまとめる |
 | [rig_audit.py](skills/live2d-creator/scripts/rig_audit.py) | Python 3.10 以降の標準ライブラリ | パラメータ ID、物理出力、トラッキング入力、任意のレイヤー一覧を比較 |
+| [seam_audit.py](skills/live2d-creator/scripts/seam_audit.py) | Python 3.10+ · Pillow · NumPy | 連番 PNG の色の段差、隙間の候補、急な変化を抽出して[目視で確認](skills/live2d-creator/references/seams.md) |
 
 素材、ソフトウェア、必要なサービスのアカウントは各自でご用意ください。パッケージ化した後は、VTube Studio でトラッキング、ホットキー、物理演算の動作を確認してください。
 
