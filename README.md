@@ -49,6 +49,12 @@ If you haven’t picked a level, the agent reviews your artwork or concept, reco
 
 Plan for one base look. Report structural parts and moving details separately, then list alternate gestures and outfits. Verify motion with matching inputs before and after an upgrade. Extra highlights, physics groups or parameters alone cannot establish a quality tier.
 
+## Choose the outfit separately
+
+Choose rig detail, image quality, clothing design and outfit switching independently. New models keep one outfit by default. Sleeves and accessories can still move. For close-ups, the agent checks how many pixels each eye gets in the source and the exported texture, then tests head turns with the torso held still.
+
+> Build a flagship rig for close-ups. Keep the original white dress with no outfit or color switches. Show a side-by-side head turn.
+
 ## Artwork and image generation
 
 If your artwork is complete, skip image generation. For a new design or missing details, the assistant checks whether ChatGPT or Gemini can generate or edit images in your session. If the required tool is unavailable, it asks which alternative you prefer. You can also take a prompt to another image tool and return the result.

@@ -6,7 +6,7 @@ The MIT license covers the Skill, scripts and documentation. The four WebP anima
 
 | Animation | Source illustration | Changes |
 | --- | --- | --- |
-| WhiteDragon.webp | 02 GPT 白龙娘 · 原图_三视图_白_成年_GPT娘.png | Front view re-rigged with separate eyelids, irises, hair sections, horns, earring, wing ribs and membranes. Includes two alternate palettes and starlight effects. |
+| WhiteDragon.webp | 02 GPT 白龙娘 · 原图_三视图_白_成年_GPT娘.png | AI-assisted redraw based on the front view, with a separate eye detail pass. The new rig keeps one white outfit, anchors the neck and collar to the torso and animates the hair, horns, earring and wings. |
 | WhaleMaid.webp | 03 DeepSeek 鲸鱼娘 · 原图_立绘_鲸鱼女仆.png | Fin ears and raised wrist |
 | StarCat.webp | 10 Gemini · 原图_立绘_四角星猫耳.jpg | Cat ears and floating stars |
 | LadyClaude.webp | 11 Claude · 原图_立绘_橘发持书.jpg | Book and hand movement |
