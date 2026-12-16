@@ -6,10 +6,12 @@ The MIT license covers the Skill, scripts and documentation. The four WebP anima
 
 | Animation | Source illustration | Changes |
 | --- | --- | --- |
-| WhiteDragon.webp | 02 GPT 白龙娘 · 原图_三视图_白_成年_GPT娘.png | v3.0 · AI-assisted redraw based on the front view, with a separate eye detail pass. The new rig keeps one white outfit, anchors the neck and collar to the torso and animates the hair, horns, earring and wings. |
-| WhaleMaid.webp | 03 DeepSeek 鲸鱼娘 · 原图_立绘_鲸鱼女仆.png | v2.0 · Separate fin bases and tips, wrist and hand motion, segmented hair and cuffs. |
-| StarCat.webp | 10 Gemini · 原图_立绘_四角星猫耳.jpg | v2.1 · Reworked the contact between the cheek, hair and fingertip with live2d-creator v1.0.0. |
-| LadyClaude.webp | 11 Claude · 原图_立绘_橘发持书.jpg | v2.1 · Adjusted fringe and brow motion with live2d-creator v1.0.0. |
+| WhiteDragon.webp | 02 GPT 白龙娘 · 原图_三视图_白_成年_GPT娘.png | v2 · AI-assisted redraw based on the front view, with a separate eye detail pass. The new rig keeps one white outfit, anchors the neck and collar to the torso and animates the hair, horns, earring and wings. |
+| WhaleMaid.webp | 03 DeepSeek 鲸鱼娘 · 原图_立绘_鲸鱼女仆.png | v2 · Separate fin bases and tips, wrist and hand motion, segmented hair and cuffs. |
+| StarCat.webp | 10 Gemini · 原图_立绘_四角星猫耳.jpg | v2 · Reworked the contact between the cheek, hair and fingertip with live2d-creator v1.0.0. |
+| LadyClaude.webp | 11 Claude · 原图_立绘_橘发持书.jpg | v2 · Adjusted fringe and brow motion with live2d-creator v1.0.0. |
+
+The first published rigs are v1. All four current previews show v2 with head-driven movement in the lower hair and delayed motion at the ends. The hair revision was made with live2D-creator v1.0.0.
 
 beyondctx2009 used `gpt-6.3-astra` to create the four animated previews. beyondctx2009 adapted the illustrations into upper-body Live2D models, separated parts, added eyelid and mouth poses, animated the meshes and rendered the loops against new backgrounds. These unofficial previews use scripted inputs.
 
