@@ -76,6 +76,7 @@ https://github.com/beyondctx2009/live2D-creator/tree/main/skills/live2d-creator
 | [vts.py](skills/live2d-creator/scripts/vts.py) | Python 3.10 以上的標準函式庫 | 檢查檔案引用，將執行所需的素材打包成 ZIP |
 | [rig_audit.py](skills/live2d-creator/scripts/rig_audit.py) | Python 3.10 以上的標準函式庫 | 比較參數 ID、物理輸出、追蹤輸入與選填的圖層清單 |
 | [seam_audit.py](skills/live2d-creator/scripts/seam_audit.py) | Python 3.10+ · Pillow · NumPy | 標記連號 PNG 中的硬邊、疑似裂縫與突變，供[逐幀複查](skills/live2d-creator/references/seams.md) |
+| [motion_audit.py](skills/live2d-creator/scripts/motion_audit.py) | Python 3.10+ 標準函式庫 | 用追蹤座標檢查接點偏移、遮擋餘量及對比影片的實際放大倍率 |
 
 請自備角色素材、軟體及需要的服務帳號。打包後請在 VTube Studio 實測追蹤、快捷鍵和物理效果。
 

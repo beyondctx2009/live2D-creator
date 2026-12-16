@@ -1,11 +1,13 @@
 ---
 name: live2d-creator
-description: 從角色立繪、分層 PSD 或文字設定製作與升級 Live2D V皮。依角色和用途推薦拆件檔位，讓使用者選擇細緻度。用於 VTuber 拆件補畫、PhotoCraft、PSD2Live、表情與物理綁定、VTube Studio 快捷鍵和模型交付。支援 ChatGPT、Gemini 生圖或使用者指定的替代工具。
+description: 從角色立繪、分層 PSD 或文字設定製作與升級 Live2D V皮。依角色和用途推薦拆件檔位，讓使用者選擇細緻度。用於 VTuber 拆件補畫、動態破圖排查、新舊模型對比影片、PhotoCraft、PSD2Live、表情與物理綁定、VTube Studio 快捷鍵和模型交付。支援 ChatGPT、Gemini 生圖或使用者指定的替代工具。
 ---
 
 # live2D-creator
 
 使用使用者的語言。接續已有的素材和進度。先判斷要做新模型、改現有模型，或只處理某個環節。若目標是可載入的 V皮，在具備工具時一路完成匯出、驗收和交付。
+
+遇到「動起來才破圖」時，直接進入[動態接縫檢查](references/seams.md)。先重播問題動作，分辨該接合的線稿與可相對滑動的遮擋面。只做新舊對比時，依[對比影片](references/production.md#對比影片)查核版本、取景與放大倍率，沿用既有模型。
 
 ## 分開決定拆件、畫質、服裝設計與換裝
 
@@ -63,8 +65,8 @@ description: 從角色立繪、分層 PSD 或文字設定製作與升級 Live2D 
 ## 製作與交付
 
 1. 依當前任務查閱[製作手冊](references/production.md)。盤點 PSD 編輯、PSD2Live 或 Cubism 匯出、模型檢查與預覽環境。純聊天介面能做的範圍要說清楚。沒有匯出工具時交付能完成的素材、拆件表與下個必要步驟。
-2. 在新版本目錄保存原圖與中間檔。建立「部件、父層、轉軸、遮罩、輸入、輸出、極值驗收」表。先做中立立繪與補畫，按角色輪廓拆成真正的透明圖層，再產生分層 PSD。使用 PhotoCraft 時可用 [split.ps1](scripts/split.ps1) 套用逐圖制定的拆件座標。
+2. 在新版本目錄保存原圖與中間檔。建立「部件、父層、轉軸、遮罩、輸入、輸出、極值驗收」表。沿實際輪廓拆件，先做[遮擋測試](references/seams.md#拆件前後的遮擋測試)。移開前景後，會露出的底圖要完整且無殘影。若缺底圖，先補畫並疊回比對，再批次綁定。使用 PhotoCraft 時可用 [split.ps1](scripts/split.ps1) 套用逐圖制定的拆件座標。
 3. 可用 [Export.java](scripts/Export.java) 配合 PSD2Live 3.8.3 或使用圖形介面匯出初版，檢查實際網格、變形器、參數 ID 和範圍。把缺少的關節、遮罩和物理補進可編輯工程，再匯出執行檔。需要特殊動作時分開設定追蹤輸入、物理輸出和快捷鍵，保留清除表情的操作。
-4. 按[動態接縫檢查](references/seams.md)逐層確認補畫、網格接合、繪製順序和父變形器。用相同動作比較待機、切換中間幀、回位和多軸極值。有連號 PNG 時可用 [seam_audit.py](scripts/seam_audit.py) 協助定位裂縫與不透明色塊，回看前後幀確認。
+4. 按[動態接縫檢查](references/seams.md)驗收待機、切換中間幀、回位和多軸極值。用 [seam_audit.py](scripts/seam_audit.py) 查連號 PNG，有座標時用 [motion_audit.py](scripts/motion_audit.py) 查接點與遮擋餘量。回看可疑幀及前後動作。確認有破圖就回到原畫或綁定修正，再匯出並重播同一段。仍看得見或無法驗證時，標出受影響的動作與幀號，保留為待修或待驗版本。
 5. 用 [vts.py](scripts/vts.py) 檢查引用和打包。另用 Core 或可用的檢視器逐項測試，保留證據。分開說明檔案檢查、離線播放、VTube Studio 實載與實機追蹤。沒做過的測試明確列出。
 6. 提供執行包、可編輯來源、預覽、按鍵與安裝方式。只有在授權安裝時才複製到確認過的 Live2DModels，使用新資料夾並逐檔核對。不要發布使用者的素材、憑證或個人路徑。
