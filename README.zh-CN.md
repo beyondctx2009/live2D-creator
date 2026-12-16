@@ -1,4 +1,4 @@
-# live2D-creator　[v1.0.0](https://github.com/beyondctx2009/live2D-creator/releases/tag/v1.0.0)
+# live2D-creator　[v1.1.0](https://github.com/beyondctx2009/live2D-creator/releases/tag/v1.1.0)
 
 [English](README.md) · [繁體中文](README.zh-TW.md) · **简体中文** · [日本語](README.ja.md)
 
@@ -77,10 +77,11 @@ https://github.com/beyondctx2009/live2D-creator/tree/main/skills/live2d-creator
 | [rig_audit.py](skills/live2d-creator/scripts/rig_audit.py) | Python 3.10 及以上版本的标准库 | 比较参数 ID、物理输出、追踪输入和可选的图层清单 |
 | [seam_audit.py](skills/live2d-creator/scripts/seam_audit.py) | Python 3.10+ · Pillow · NumPy | 标记连续编号 PNG 中的硬边、疑似裂缝和突变，供[逐帧复查](skills/live2d-creator/references/seams.md) |
 | [motion_audit.py](skills/live2d-creator/scripts/motion_audit.py) | Python 3.10+ 标准库 | 用跟踪坐标检查接缝偏移、遮挡余量及对比视频的实际放大倍率 |
+| [hair_audit.py](skills/live2d-creator/scripts/hair_audit.py) | Python 3.10+ 标准库 | [检查发束联动](skills/live2d-creator/references/hair.md)，分别测量发根、中段和发梢对转头与物理输出的响应 |
 
 请自行准备角色素材、软件和所需的服务账号。打包后请在 VTube Studio 中测试跟踪、快捷键和物理效果。
 
-为新模型打包时加上 `--model-version 2.1 --built-with current`。ZIP 内的 `live2d-creator.build.json` 记录模型版本、制作和打包所用的 Skill 版本以及 MOC3 的 SHA-256。旧模型若无制作记录，省略 `--built-with`。
+为新模型打包时加上 `--model-version v2 --built-with current`。ZIP 内的 `live2d-creator.build.json` 记录模型版本、制作和打包所用的 Skill 版本以及 MOC3 的 SHA-256。旧模型若无制作记录，省略 `--built-with`。
 
 ## 致谢
 

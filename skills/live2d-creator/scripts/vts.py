@@ -86,8 +86,8 @@ def pack(folder, output=None, *, model_version=None, built_with=None):
         raise ValueError("Unsafe archive folder name")
     manifest = None
     if model_version is not None or built_with is not None:
-        if not output or not re.fullmatch(r"v?\d+(\.\d+){1,2}", model_version or ""):
-            raise ValueError("Versioned builds need --zip and --model-version (e.g. 2.1)")
+        if not output or not re.fullmatch(r"v?\d+(?:\.\d+){0,2}", model_version or ""):
+            raise ValueError("Versioned builds need --zip and --model-version (e.g. v2 or 2.1)")
         current = skill_version()
         made = current if built_with == "current" else built_with
         if made is not None and not re.fullmatch(r"v?\d+\.\d+\.\d+", made):
@@ -115,7 +115,7 @@ def pack(folder, output=None, *, model_version=None, built_with=None):
 if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--version", action="version", version="live2d-creator " + skill_version())
-    parser.add_argument("--model-version", help="Add a build record to the ZIP, e.g. 2.1")
+    parser.add_argument("--model-version", help="Add a build record to the ZIP, e.g. v2 or 2.1")
     parser.add_argument("--built-with", help="Skill version that made the rig, or current if known")
     parser.add_argument("folder", type=Path)
     parser.add_argument("--zip", type=Path, help="New ZIP path. Existing files are preserved.")

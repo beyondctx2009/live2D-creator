@@ -1,4 +1,4 @@
-# live2D-creator　[v1.0.0](https://github.com/beyondctx2009/live2D-creator/releases/tag/v1.0.0)
+# live2D-creator　[v1.1.0](https://github.com/beyondctx2009/live2D-creator/releases/tag/v1.1.0)
 
 **English** · [繁體中文](README.zh-TW.md) · [简体中文](README.zh-CN.md) · [日本語](README.ja.md)
 
@@ -77,10 +77,11 @@ Use [Live2D Cubism Editor](https://www.live2d.com/en/cubism/download/editor/) to
 | [rig_audit.py](skills/live2d-creator/scripts/rig_audit.py) | Python 3.10+ standard library | Compare parameter IDs, physics outputs, tracking inputs and optional layer inventories |
 | [seam_audit.py](skills/live2d-creator/scripts/seam_audit.py) | Python 3.10+ · Pillow · NumPy | Flag sharp color boundaries, possible gaps and sudden changes in numbered PNG frames for [visual review](skills/live2d-creator/references/seams.md) |
 | [motion_audit.py](skills/live2d-creator/scripts/motion_audit.py) | Python 3.10+ standard library | Use tracked points to check seam alignment, overlap and the actual zoom in comparison videos |
+| [hair_audit.py](skills/live2d-creator/scripts/hair_audit.py) | Python 3.10+ standard library | [Check hair motion](skills/live2d-creator/references/hair.md) with separate head turns and physics outputs at the roots, midsections and tips |
 
 Bring your own artwork, software, and any required service accounts. Test tracking, hotkeys, and physics in VTube Studio after packaging.
 
-Versioned ZIPs include `live2d-creator.build.json` with the model version, the Skill versions used to create and package it, and a SHA-256 checksum of the MOC3. To record the current Skill as the creator of a new model, add `--model-version 2.1 --built-with current` to the ZIP command. For an older model of unknown origin, omit `--built-with`.
+Versioned ZIPs include `live2d-creator.build.json` with the model version, the Skill versions used to create and package it, and a SHA-256 checksum of the MOC3. To record the current Skill as the creator of a new model, add `--model-version v2 --built-with current` to the ZIP command. For an older model of unknown origin, omit `--built-with`.
 
 ## Acknowledgments
 

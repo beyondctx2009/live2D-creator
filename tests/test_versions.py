@@ -32,6 +32,15 @@ class VersionTest(unittest.TestCase):
                     self.assertEqual(info["packaged_with"], skill_version())
                     self.assertEqual(info["built_with"], expected)
                     self.assertEqual(info["moc3_sha256"], hashlib.sha256(moc).hexdigest())
+            major = folder / "major.zip"
+            pack(folder, major, model_version="v2", built_with="1.0.0")
+            with ZipFile(major) as z:
+                info = json.loads(z.read("a/live2d-creator.build.json"))
+                self.assertEqual(info["model_version"], "2")
+                self.assertEqual(info["built_with"], "1.0.0")
+                self.assertEqual(info["packaged_with"], skill_version())
+            with self.assertRaises(ValueError):
+                pack(folder, folder / "bad.zip", model_version="v2.", built_with="current")
             with self.assertRaises(ValueError):
                 pack(folder, folder / "bad.zip", model_version="2.1", built_with="main")
             self.assertFalse((folder / "bad.zip").exists())

@@ -1,4 +1,4 @@
-# live2D-creator　[v1.0.0](https://github.com/beyondctx2009/live2D-creator/releases/tag/v1.0.0)
+# live2D-creator　[v1.1.0](https://github.com/beyondctx2009/live2D-creator/releases/tag/v1.1.0)
 
 [English](README.md) · **繁體中文** · [简体中文](README.zh-CN.md) · [日本語](README.ja.md)
 
@@ -77,10 +77,11 @@ https://github.com/beyondctx2009/live2D-creator/tree/main/skills/live2d-creator
 | [rig_audit.py](skills/live2d-creator/scripts/rig_audit.py) | Python 3.10 以上的標準函式庫 | 比較參數 ID、物理輸出、追蹤輸入與選填的圖層清單 |
 | [seam_audit.py](skills/live2d-creator/scripts/seam_audit.py) | Python 3.10+ · Pillow · NumPy | 標記連號 PNG 中的硬邊、疑似裂縫與突變，供[逐幀複查](skills/live2d-creator/references/seams.md) |
 | [motion_audit.py](skills/live2d-creator/scripts/motion_audit.py) | Python 3.10+ 標準函式庫 | 用追蹤座標檢查接點偏移、遮擋餘量及對比影片的實際放大倍率 |
+| [hair_audit.py](skills/live2d-creator/scripts/hair_audit.py) | Python 3.10+ 標準函式庫 | [檢查髮束連動](skills/live2d-creator/references/hair.md)，分開量測髮根、中段和髮尾對轉頭與物理輸出的反應 |
 
 請自備角色素材、軟體及需要的服務帳號。打包後請在 VTube Studio 實測追蹤、快捷鍵和物理效果。
 
-新版模型打包時加上 `--model-version 2.1 --built-with current`。ZIP 內的 `live2d-creator.build.json` 記錄模型版號、製作與打包所用的 Skill 版本，以及 MOC3 的 SHA-256。舊模型若無製作紀錄，省略 `--built-with`。
+新版模型打包時加上 `--model-version v2 --built-with current`。ZIP 內的 `live2d-creator.build.json` 記錄模型版號、製作與打包所用的 Skill 版本，以及 MOC3 的 SHA-256。舊模型若無製作紀錄，省略 `--built-with`。
 
 ## 致謝
 
