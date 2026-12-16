@@ -1,4 +1,4 @@
-# live2D-creator
+# live2D-creator　[v1.0.0](https://github.com/beyondctx2009/live2D-creator/releases/tag/v1.0.0)
 
 [English](README.md) · [繁體中文](README.zh-TW.md) · [简体中文](README.zh-CN.md) · **日本語**
 
@@ -12,7 +12,7 @@
 | [10 Gemini](https://github.com/lmy414/ai-chan-sheets/tree/main/%E5%8F%82%E8%80%83%E5%8E%9F%E5%9B%BE/10_Gemini%E5%A8%98) · 四つ星の猫娘 | [11 Claude](https://github.com/lmy414/ai-chan-sheets/tree/main/%E5%8F%82%E8%80%83%E5%8E%9F%E5%9B%BE/11_Claude%E5%A8%98_Anthropic) · オレンジ髪のお嬢様 |
 | ![10 Gemini 四つ星の猫娘](examples/StarCat.webp) | ![11 Claude オレンジ髪のお嬢様](examples/LadyClaude.webp) |
 
-4 点のプレビューアニメーションの制作に `gpt-6.3-astra` を使用しました。元のイラストをパーツに分け、PhotoCraft と PSD2Live で 4 体の上半身モデルを制作しました。各モデルを Cubism Core に読み込み、あらかじめ設定した動きを 4 秒のループにしました。公開するのはプレビューのみです。
+4 点のプレビューアニメーションの制作に `gpt-6.3-astra` を使用しました。元のイラストをパーツに分け、PhotoCraft と PSD2Live で 4 体の上半身モデルを制作しました。各モデルを Cubism Core に読み込み、あらかじめ設定した動きをループ再生します。公開するのはプレビューのみです。
 
 ## インストール
 
@@ -79,6 +79,8 @@ https://github.com/beyondctx2009/live2D-creator/tree/main/skills/live2d-creator
 | [motion_audit.py](skills/live2d-creator/scripts/motion_audit.py) | Python 3.10+ 標準ライブラリ | 追跡した座標から継ぎ目のずれと重なり幅を測り、比較動画の実際の拡大率を確認 |
 
 素材、ソフトウェア、必要なサービスのアカウントは各自でご用意ください。パッケージ化した後は、VTube Studio でトラッキング、ホットキー、物理演算の動作を確認してください。
+
+このスキルで新規制作したモデルの ZIP 作成時に `--model-version 2.1 --built-with current` を指定すると、モデルのバージョン、制作時と梱包時のスキルのバージョン、MOC3 の SHA-256 を `live2d-creator.build.json` に記録します。制作時のバージョンが不明なら `--built-with` を省略してください。
 
 ## 謝辞
 

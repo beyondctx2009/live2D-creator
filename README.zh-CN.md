@@ -1,4 +1,4 @@
-# live2D-creator
+# live2D-creator　[v1.0.0](https://github.com/beyondctx2009/live2D-creator/releases/tag/v1.0.0)
 
 [English](README.md) · [繁體中文](README.zh-TW.md) · **简体中文** · [日本語](README.ja.md)
 
@@ -12,7 +12,7 @@
 | [10 Gemini](https://github.com/lmy414/ai-chan-sheets/tree/main/%E5%8F%82%E8%80%83%E5%8E%9F%E5%9B%BE/10_Gemini%E5%A8%98) · 四角星猫娘 | [11 Claude](https://github.com/lmy414/ai-chan-sheets/tree/main/%E5%8F%82%E8%80%83%E5%8E%9F%E5%9B%BE/11_Claude%E5%A8%98_Anthropic) · 橘发大小姐 |
 | ![10 Gemini 四角星猫娘](examples/StarCat.webp) | ![11 Claude 橘发大小姐](examples/LadyClaude.webp) |
 
-这四张示例动图使用 `gpt-6.3-astra` 制作。这四款半身模型用原立绘拆分图层，通过 PhotoCraft 和 PSD2Live 制作。每段动图都由 Cubism Core 加载导出的模型，用预设动作渲染 4 秒循环。仅公开预览。
+这四张示例动图使用 `gpt-6.3-astra` 制作。这四款半身模型用原立绘拆分图层，通过 PhotoCraft 和 PSD2Live 制作。每段动图都由 Cubism Core 加载导出的模型，用预设动作渲染循环预览。仅公开预览。
 
 ## 安装
 
@@ -79,6 +79,8 @@ https://github.com/beyondctx2009/live2D-creator/tree/main/skills/live2d-creator
 | [motion_audit.py](skills/live2d-creator/scripts/motion_audit.py) | Python 3.10+ 标准库 | 用跟踪坐标检查接缝偏移、遮挡余量及对比视频的实际放大倍率 |
 
 请自行准备角色素材、软件和所需的服务账号。打包后请在 VTube Studio 中测试跟踪、快捷键和物理效果。
+
+为新模型打包时加上 `--model-version 2.1 --built-with current`。ZIP 内的 `live2d-creator.build.json` 记录模型版本、制作和打包所用的 Skill 版本以及 MOC3 的 SHA-256。旧模型若无制作记录，省略 `--built-with`。
 
 ## 致谢
 

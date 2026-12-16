@@ -1,5 +1,6 @@
 """Check a single exported Live2D folder. Package only referenced runtime assets."""
 import argparse
+import hashlib
 import json
 import re
 from pathlib import Path
@@ -70,15 +71,41 @@ def collect(folder):
     return model.removesuffix(".model3.json"), files
 
 
-def pack(folder, output=None):
+def skill_version():
+    text = (Path(__file__).resolve().parents[1] / "SKILL.md").read_text(encoding="utf-8-sig")
+    header = text.split("---", 2)[1]
+    version = re.search(r'^  version: "(\d+\.\d+\.\d+)"$', header, re.M)
+    if not version:
+        raise ValueError("Missing metadata.version in SKILL.md")
+    return version[1]
+
+
+def pack(folder, output=None, *, model_version=None, built_with=None):
     name, files = collect(folder)
     if not name or re.search(r'[<>:"/\\|?*]', name) or name in (".", ".."):
         raise ValueError("Unsafe archive folder name")
+    manifest = None
+    if model_version is not None or built_with is not None:
+        if not output or not re.fullmatch(r"v?\d+(\.\d+){1,2}", model_version or ""):
+            raise ValueError("Versioned builds need --zip and --model-version (e.g. 2.1)")
+        current = skill_version()
+        made = current if built_with == "current" else built_with
+        if made is not None and not re.fullmatch(r"v?\d+\.\d+\.\d+", made):
+            raise ValueError("Use current or a Skill version such as 1.0.0")
+        moc = next(path for key, path in files.items() if key.endswith(".moc3"))
+        info = dict(model=name, model_version=model_version.removeprefix("v"),
+                    skill="live2d-creator", built_with=(made or "unknown").removeprefix("v"),
+                    packaged_with=current, moc3_sha256=hashlib.sha256(moc.read_bytes()).hexdigest())
+        manifest = json.dumps(info, indent=2, ensure_ascii=False).encode("utf-8")
     if output:
         with ZipFile(output, "x", ZIP_DEFLATED) as archive:
             for key, path in sorted(files.items()):
                 archive.write(path, f"{name}/{key}")
+            if manifest:
+                archive.writestr(f"{name}/live2d-creator.build.json", manifest)
         with ZipFile(output) as archive:
+            if manifest and archive.read(f"{name}/live2d-creator.build.json") != manifest:
+                raise ValueError("Build metadata verification failed")
             for key, path in files.items():
                 if archive.read(f"{name}/{key}") != path.read_bytes():
                     raise ValueError(f"Verification failed for {key}")
@@ -87,11 +114,14 @@ def pack(folder, output=None):
 
 if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--version", action="version", version="live2d-creator " + skill_version())
+    parser.add_argument("--model-version", help="Add a build record to the ZIP, e.g. 2.1")
+    parser.add_argument("--built-with", help="Skill version that made the rig, or current if known")
     parser.add_argument("folder", type=Path)
     parser.add_argument("--zip", type=Path, help="New ZIP path. Existing files are preserved.")
     args = parser.parse_args()
     try:
-        entries = pack(args.folder, args.zip)
+        entries = pack(args.folder, args.zip, model_version=args.model_version, built_with=args.built_with)
     except (KeyError, TypeError, ValueError, OSError, AttributeError) as error:
         parser.error(str(error))
     print(*entries, sep="\n")

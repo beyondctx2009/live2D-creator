@@ -1,4 +1,4 @@
-# live2D-creator
+# live2D-creator　[v1.0.0](https://github.com/beyondctx2009/live2D-creator/releases/tag/v1.0.0)
 
 **English** · [繁體中文](README.zh-TW.md) · [简体中文](README.zh-CN.md) · [日本語](README.ja.md)
 
@@ -12,7 +12,7 @@ Create or upgrade a Live2D avatar for **VTube Studio** from a character illustra
 | [10 Gemini](https://github.com/lmy414/ai-chan-sheets/tree/main/%E5%8F%82%E8%80%83%E5%8E%9F%E5%9B%BE/10_Gemini%E5%A8%98) · Star cat | [11 Claude](https://github.com/lmy414/ai-chan-sheets/tree/main/%E5%8F%82%E8%80%83%E5%8E%9F%E5%9B%BE/11_Claude%E5%A8%98_Anthropic) · Lady Claude |
 | ![10 Gemini Star cat](examples/StarCat.webp) | ![11 Claude Lady Claude](examples/LadyClaude.webp) |
 
-We used `gpt-6.3-astra` to create these four animated previews. These four upper-body models were built from the supplied illustrations with PhotoCraft and PSD2Live. Each loop shows four seconds of scripted motion rendered from the exported model with Cubism Core. Only the previews are published.
+We used `gpt-6.3-astra` to create these four animated previews. These four upper-body models were built from the supplied illustrations with PhotoCraft and PSD2Live. Each loop shows scripted motion rendered from the exported model with Cubism Core. Only the previews are published.
 
 ## Install
 
@@ -79,6 +79,8 @@ Use [Live2D Cubism Editor](https://www.live2d.com/en/cubism/download/editor/) to
 | [motion_audit.py](skills/live2d-creator/scripts/motion_audit.py) | Python 3.10+ standard library | Use tracked points to check seam alignment, overlap and the actual zoom in comparison videos |
 
 Bring your own artwork, software, and any required service accounts. Test tracking, hotkeys, and physics in VTube Studio after packaging.
+
+Versioned ZIPs include `live2d-creator.build.json` with the model version, the Skill versions used to create and package it, and a SHA-256 checksum of the MOC3. To record the current Skill as the creator of a new model, add `--model-version 2.1 --built-with current` to the ZIP command. For an older model of unknown origin, omit `--built-with`.
 
 ## Acknowledgments
 

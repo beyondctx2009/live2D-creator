@@ -1,5 +1,7 @@
 ---
 name: live2d-creator
+metadata:
+  version: "1.0.0"
 description: 從角色立繪、分層 PSD 或文字設定製作與升級 Live2D V皮。依角色和用途推薦拆件檔位，讓使用者選擇細緻度。用於 VTuber 拆件補畫、動態破圖排查、新舊模型對比影片、PhotoCraft、PSD2Live、表情與物理綁定、VTube Studio 快捷鍵和模型交付。支援 ChatGPT、Gemini 生圖或使用者指定的替代工具。
 ---
 
@@ -63,6 +65,8 @@ description: 從角色立繪、分層 PSD 或文字設定製作與升級 Live2D 
 - 要載入模型測試攝影機追蹤和快捷鍵時，確認 [VTube Studio](https://denchisoft.com/) 已安裝。
 
 ## 製作與交付
+
+開始製作時讀取本檔的 `metadata.version`，記下本次使用的 Skill 版號。依[版本紀錄](references/production.md#版本紀錄)在交付時分列模型版本、製作 Skill 和打包 Skill。只重打包舊模型時保留原製作紀錄，沒有證據就填未知。
 
 1. 依當前任務查閱[製作手冊](references/production.md)。盤點 PSD 編輯、PSD2Live 或 Cubism 匯出、模型檢查與預覽環境。純聊天介面能做的範圍要說清楚。沒有匯出工具時交付能完成的素材、拆件表與下個必要步驟。
 2. 在新版本目錄保存原圖與中間檔。建立「部件、父層、轉軸、遮罩、輸入、輸出、極值驗收」表。沿實際輪廓拆件，先做[遮擋測試](references/seams.md#拆件前後的遮擋測試)。移開前景後，會露出的底圖要完整且無殘影。若缺底圖，先補畫並疊回比對，再批次綁定。使用 PhotoCraft 時可用 [split.ps1](scripts/split.ps1) 套用逐圖制定的拆件座標。

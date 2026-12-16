@@ -1,0 +1,41 @@
+import hashlib
+import json
+from pathlib import Path
+import sys
+import tempfile
+import unittest
+from zipfile import ZipFile
+
+sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "skills/live2d-creator/scripts"))
+from vts import pack, skill_version
+
+
+class VersionTest(unittest.TestCase):
+    def test_creation_and_repack(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            folder = Path(tmp)
+            moc = b"MOC3demo"
+            (folder / "a.moc3").write_bytes(moc)
+            (folder / "a.png").write_bytes(b"\x89PNG\r\n\x1a\n")
+            (folder / "a.model3.json").write_text(json.dumps({
+                "FileReferences": {"Moc": "a.moc3", "Textures": ["a.png"]}}))
+            plain = folder / "plain.zip"
+            entries = pack(folder, plain)
+            with ZipFile(plain) as z:
+                self.assertEqual(sorted(z.namelist()), ["a/" + k for k in entries])
+            for made, expected in [("current", skill_version()), ("v0.6.2", "0.6.2"), (None, "unknown")]:
+                archive = folder / (expected + ".zip")
+                pack(folder, archive, model_version="v2.1", built_with=made)
+                with ZipFile(archive) as z:
+                    info = json.loads(z.read("a/live2d-creator.build.json"))
+                    self.assertEqual(info["model_version"], "2.1")
+                    self.assertEqual(info["packaged_with"], skill_version())
+                    self.assertEqual(info["built_with"], expected)
+                    self.assertEqual(info["moc3_sha256"], hashlib.sha256(moc).hexdigest())
+            with self.assertRaises(ValueError):
+                pack(folder, folder / "bad.zip", model_version="2.1", built_with="main")
+            self.assertFalse((folder / "bad.zip").exists())
+
+
+if __name__ == "__main__":
+    unittest.main()
