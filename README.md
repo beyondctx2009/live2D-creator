@@ -1,4 +1,4 @@
-# live2D-creator　[v1.1.0](https://github.com/beyondctx2009/live2D-creator/releases/tag/v1.1.0)
+# live2D-creator　[v1.2.0](https://github.com/beyondctx2009/live2D-creator/releases/tag/v1.2.0)
 
 **English** · [繁體中文](README.zh-TW.md) · [简体中文](README.zh-CN.md) · [日本語](README.ja.md)
 
@@ -78,6 +78,7 @@ Use [Live2D Cubism Editor](https://www.live2d.com/en/cubism/download/editor/) to
 | [seam_audit.py](skills/live2d-creator/scripts/seam_audit.py) | Python 3.10+ · Pillow · NumPy | Flag sharp color boundaries, possible gaps and sudden changes in numbered PNG frames for [visual review](skills/live2d-creator/references/seams.md) |
 | [motion_audit.py](skills/live2d-creator/scripts/motion_audit.py) | Python 3.10+ standard library | Use tracked points to check seam alignment, overlap and the actual zoom in comparison videos |
 | [hair_audit.py](skills/live2d-creator/scripts/hair_audit.py) | Python 3.10+ standard library | [Check hair motion](skills/live2d-creator/references/hair.md) with separate head turns and physics outputs at the roots, midsections and tips |
+| [atlas_bleed.ps1](skills/live2d-creator/scripts/atlas_bleed.ps1) | Windows · PowerShell 7 | [Check dark seams at stream size](skills/live2d-creator/references/atlas.md) and extend edge colors into fully transparent pixels in a new PNG |
 
 Bring your own artwork, software, and any required service accounts. Test tracking, hotkeys, and physics in VTube Studio after packaging.
 

@@ -1,4 +1,4 @@
-# live2D-creator　[v1.1.0](https://github.com/beyondctx2009/live2D-creator/releases/tag/v1.1.0)
+# live2D-creator　[v1.2.0](https://github.com/beyondctx2009/live2D-creator/releases/tag/v1.2.0)
 
 [English](README.md) · [繁體中文](README.zh-TW.md) · **简体中文** · [日本語](README.ja.md)
 
@@ -78,6 +78,7 @@ https://github.com/beyondctx2009/live2D-creator/tree/main/skills/live2d-creator
 | [seam_audit.py](skills/live2d-creator/scripts/seam_audit.py) | Python 3.10+ · Pillow · NumPy | 标记连续编号 PNG 中的硬边、疑似裂缝和突变，供[逐帧复查](skills/live2d-creator/references/seams.md) |
 | [motion_audit.py](skills/live2d-creator/scripts/motion_audit.py) | Python 3.10+ 标准库 | 用跟踪坐标检查接缝偏移、遮挡余量及对比视频的实际放大倍率 |
 | [hair_audit.py](skills/live2d-creator/scripts/hair_audit.py) | Python 3.10+ 标准库 | [检查发束联动](skills/live2d-creator/references/hair.md)，分别测量发根、中段和发梢对转头与物理输出的响应 |
+| [atlas_bleed.ps1](skills/live2d-creator/scripts/atlas_bleed.ps1) | Windows · PowerShell 7 | [排查缩小后的拼接黑线](skills/live2d-creator/references/atlas.md)，将边缘颜色延伸至全透明区域并另存为 PNG |
 
 请自行准备角色素材、软件和所需的服务账号。打包后请在 VTube Studio 中测试跟踪、快捷键和物理效果。
 

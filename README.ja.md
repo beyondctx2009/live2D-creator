@@ -1,4 +1,4 @@
-# live2D-creator　[v1.1.0](https://github.com/beyondctx2009/live2D-creator/releases/tag/v1.1.0)
+# live2D-creator　[v1.2.0](https://github.com/beyondctx2009/live2D-creator/releases/tag/v1.2.0)
 
 [English](README.md) · [繁體中文](README.zh-TW.md) · [简体中文](README.zh-CN.md) · **日本語**
 
@@ -78,6 +78,7 @@ https://github.com/beyondctx2009/live2D-creator/tree/main/skills/live2d-creator
 | [seam_audit.py](skills/live2d-creator/scripts/seam_audit.py) | Python 3.10+ · Pillow · NumPy | 連番 PNG の色の段差、隙間の候補、急な変化を抽出して[目視で確認](skills/live2d-creator/references/seams.md) |
 | [motion_audit.py](skills/live2d-creator/scripts/motion_audit.py) | Python 3.10+ 標準ライブラリ | 追跡した座標から継ぎ目のずれと重なり幅を測り、比較動画の実際の拡大率を確認 |
 | [hair_audit.py](skills/live2d-creator/scripts/hair_audit.py) | Python 3.10+ 標準ライブラリ | [髪の動きを検証](skills/live2d-creator/references/hair.md)。根元・中間・毛先で頭の回転と物理演算の出力に対する反応を個別に測定 |
+| [atlas_bleed.ps1](skills/live2d-creator/scripts/atlas_bleed.ps1) | Windows · PowerShell 7 | [縮小時の黒い継ぎ目を調査](skills/live2d-creator/references/atlas.md)し、完全に透明な領域に輪郭の色を広げて別の PNG に保存 |
 
 素材、ソフトウェア、必要なサービスのアカウントは各自でご用意ください。パッケージ化した後は、VTube Studio でトラッキング、ホットキー、物理演算の動作を確認してください。
 
