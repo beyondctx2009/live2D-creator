@@ -1,4 +1,4 @@
-# live2D-creator　[v1.2.0](https://github.com/beyondctx2009/live2D-creator/releases/tag/v1.2.0)
+# live2D-creator　[v1.3.0](https://github.com/beyondctx2009/live2D-creator/releases/tag/v1.3.0)
 
 **English** · [繁體中文](README.zh-TW.md) · [简体中文](README.zh-CN.md) · [日本語](README.ja.md)
 
@@ -49,6 +49,8 @@ If you haven’t picked a level, the agent reviews your artwork or concept, reco
 
 Plan for one base look. Report structural parts and moving details separately, then list alternate gestures and outfits. Verify motion with matching inputs before and after an upgrade. Extra highlights, physics groups or parameters alone cannot establish a quality tier.
 
+Before rigging, hide the fringe, side locks and hands. Check the forehead, cheeks and jaw underneath, then restore each part and compare with the original. For a flagship build, keep these images with the motion review.
+
 ## Choose the outfit separately
 
 Choose rig detail, image quality, clothing design and outfit switching independently. New models keep one outfit by default. Sleeves and accessories can still move. For close-ups, the agent checks how many pixels each eye gets in the source and the exported texture, then tests head turns with the torso held still.
@@ -75,6 +77,7 @@ Use [Live2D Cubism Editor](https://www.live2d.com/en/cubism/download/editor/) to
 | [Export.java](skills/live2d-creator/scripts/Export.java) | [PSD2Live](https://github.com/tsunehimatoi/psd2live) 3.8.3 on Windows and a compatible JDK | Export a base model for further rigging in the editable project |
 | [vts.py](skills/live2d-creator/scripts/vts.py) | Python 3.10+ standard library | Check file references and package the runtime assets as a ZIP |
 | [rig_audit.py](skills/live2d-creator/scripts/rig_audit.py) | Python 3.10+ standard library | Compare parameter IDs, physics outputs, tracking inputs and optional layer inventories |
+| [reveal_audit.py](skills/live2d-creator/scripts/reveal_audit.py) | Python 3.10+ · Pillow · NumPy | Check whether an isolated backing covers every required pixel. Inspect the artwork separately for ghosting and color changes. |
 | [seam_audit.py](skills/live2d-creator/scripts/seam_audit.py) | Python 3.10+ · Pillow · NumPy | Flag sharp color boundaries, possible gaps and sudden changes in numbered PNG frames for [visual review](skills/live2d-creator/references/seams.md) |
 | [motion_audit.py](skills/live2d-creator/scripts/motion_audit.py) | Python 3.10+ standard library | Use tracked points to check seam alignment, overlap and the actual zoom in comparison videos |
 | [hair_audit.py](skills/live2d-creator/scripts/hair_audit.py) | Python 3.10+ standard library | [Check hair motion](skills/live2d-creator/references/hair.md) with separate head turns and physics outputs at the roots, midsections and tips |

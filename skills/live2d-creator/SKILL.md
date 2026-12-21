@@ -1,7 +1,7 @@
 ---
 name: live2d-creator
 metadata:
-  version: "1.2.0"
+  version: "1.3.0"
 description: 從角色立繪、分層 PSD 或文字設定製作與升級 Live2D V皮。依角色和用途推薦拆件檔位，讓使用者選擇細緻度。用於 VTuber 拆件補畫、動態破圖排查、貼圖拼接黑線與透明邊緣滲色修正、後髮不跟頭與髮束物理修正、新舊模型對比影片、PhotoCraft、PSD2Live、表情與物理綁定、VTube Studio 快捷鍵和模型交付。支援 ChatGPT、Gemini 生圖或使用者指定的替代工具。
 ---
 
@@ -12,6 +12,8 @@ description: 從角色立繪、分層 PSD 或文字設定製作與升級 Live2D 
 遇到 VTube Studio 縮小後出現拼接線、格線或暗邊時，先依[貼圖取樣檢查](references/atlas.md)比對不同取景，再決定是否用 [atlas_bleed.ps1](scripts/atlas_bleed.ps1) 延伸透明區顏色。
 
 遇到「只有臉在動」、後髮停在肩上、髮髻或鬢髮脫節時，依[髮束連動檢查](references/hair.md)分開測轉頭、身體和物理輸出。
+
+從立繪拆件、重製轉頭或製作旗艦版時，先做[拆件與補畫驗收](references/reveal.md)。交出隱藏前景的證據，必要時用 [reveal_audit.py](scripts/reveal_audit.py) 驗證底圖覆蓋。驗收通過才批次綁定。層數與固定像素擴邊不能代替補畫。
 
 遇到「動起來才破圖」時，直接進入[動態接縫檢查](references/seams.md)。先重播問題動作，分辨該接合的線稿與可相對滑動的遮擋面。只做新舊對比時，依[對比影片](references/production.md#對比影片)查核版本、取景與放大倍率，沿用既有模型。
 

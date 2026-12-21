@@ -1,4 +1,4 @@
-# live2D-creator　[v1.2.0](https://github.com/beyondctx2009/live2D-creator/releases/tag/v1.2.0)
+# live2D-creator　[v1.3.0](https://github.com/beyondctx2009/live2D-creator/releases/tag/v1.3.0)
 
 [English](README.md) · [繁體中文](README.zh-TW.md) · **简体中文** · [日本語](README.ja.md)
 
@@ -49,6 +49,8 @@ https://github.com/beyondctx2009/live2D-creator/tree/main/skills/live2d-creator
 
 层数按单套角色估算。分别统计结构拆件和可动细节，另计替换手势与换装。升级前后用相同输入比较动作，不能只靠增加高光、物理组或参数提升档位。
 
+绑定前先隐藏刘海、侧发和手，检查下方的额头、脸颊和下颌，再逐件叠回原图对照。旗舰版需保留这组检查图和动态验收记录。
+
 ## 服装可以单独设置
 
 拆件档位、画质、服装设计和换装功能可以分开选。新模型默认一套衣服，袖子和饰品仍可独立摆动。需要特写时，Agent 会检查原图和导出贴图中单眼的像素宽度，并固定身体测试转头。
@@ -75,6 +77,7 @@ https://github.com/beyondctx2009/live2D-creator/tree/main/skills/live2d-creator
 | [Export.java](skills/live2d-creator/scripts/Export.java) | Windows 版 [PSD2Live](https://github.com/tsunehimatoi/psd2live) 3.8.3 和兼容的 JDK | 导出基础模型，后续可在可编辑的工程中细化绑定 |
 | [vts.py](skills/live2d-creator/scripts/vts.py) | Python 3.10 及以上版本的标准库 | 检查文件引用，将运行所需的资源打包成 ZIP |
 | [rig_audit.py](skills/live2d-creator/scripts/rig_audit.py) | Python 3.10 及以上版本的标准库 | 比较参数 ID、物理输出、追踪输入和可选的图层清单 |
+| [reveal_audit.py](skills/live2d-creator/scripts/reveal_audit.py) | Python 3.10+ · Pillow · NumPy | 检查独立底图能否覆盖指定区域。残影与色差需另行目视检查。 |
 | [seam_audit.py](skills/live2d-creator/scripts/seam_audit.py) | Python 3.10+ · Pillow · NumPy | 标记连续编号 PNG 中的硬边、疑似裂缝和突变，供[逐帧复查](skills/live2d-creator/references/seams.md) |
 | [motion_audit.py](skills/live2d-creator/scripts/motion_audit.py) | Python 3.10+ 标准库 | 用跟踪坐标检查接缝偏移、遮挡余量及对比视频的实际放大倍率 |
 | [hair_audit.py](skills/live2d-creator/scripts/hair_audit.py) | Python 3.10+ 标准库 | [检查发束联动](skills/live2d-creator/references/hair.md)，分别测量发根、中段和发梢对转头与物理输出的响应 |

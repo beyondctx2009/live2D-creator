@@ -1,4 +1,4 @@
-# live2D-creator　[v1.2.0](https://github.com/beyondctx2009/live2D-creator/releases/tag/v1.2.0)
+# live2D-creator　[v1.3.0](https://github.com/beyondctx2009/live2D-creator/releases/tag/v1.3.0)
 
 [English](README.md) · [繁體中文](README.zh-TW.md) · [简体中文](README.zh-CN.md) · **日本語**
 
@@ -49,6 +49,8 @@ https://github.com/beyondctx2009/live2D-creator/tree/main/skills/live2d-creator
 
 レイヤー数は基本衣装一着分の目安です。主要パーツと動く細部を分け、差し替え用の手や衣装は別に数えます。アップグレード前後の動きを同じ入力で比べます。ハイライトや物理グループ、パラメータの数だけでは品質を判定できません。
 
+リギングの前に前髪、横髪、手を非表示にし、隠れていた額、頬、あごを確認します。パーツを一つずつ戻して原画と見比べ、最上位のプランでは確認用の画像と動作テストの記録を残します。
+
 ## 衣装を個別に設定する
 
 パーツ分けのレベル、画質、衣装デザイン、着せ替えの有無を個別に選べます。新規モデルの初期設定は一着で、袖やアクセサリーは独立して動かせます。顔のアップを想定する場合は、原画と書き出したテクスチャで片目の幅をピクセル単位で確認し、胴体を固定して首振りをテストします。
@@ -75,6 +77,7 @@ https://github.com/beyondctx2009/live2D-creator/tree/main/skills/live2d-creator
 | [Export.java](skills/live2d-creator/scripts/Export.java) | Windows 版 [PSD2Live](https://github.com/tsunehimatoi/psd2live) 3.8.3 と互換性のある JDK | ベースモデルを書き出し、編集用プロジェクトで動きを調整 |
 | [vts.py](skills/live2d-creator/scripts/vts.py) | Python 3.10 以降の標準ライブラリ | ファイルの参照先を確認し、実行に必要なデータを ZIP にまとめる |
 | [rig_audit.py](skills/live2d-creator/scripts/rig_audit.py) | Python 3.10 以降の標準ライブラリ | パラメータ ID、物理出力、トラッキング入力、任意のレイヤー一覧を比較 |
+| [reveal_audit.py](skills/live2d-creator/scripts/reveal_audit.py) | Python 3.10+ · Pillow · NumPy | 指定範囲が下地で覆われているかを検査します。残像や色の差は別途目視で確認します。 |
 | [seam_audit.py](skills/live2d-creator/scripts/seam_audit.py) | Python 3.10+ · Pillow · NumPy | 連番 PNG の色の段差、隙間の候補、急な変化を抽出して[目視で確認](skills/live2d-creator/references/seams.md) |
 | [motion_audit.py](skills/live2d-creator/scripts/motion_audit.py) | Python 3.10+ 標準ライブラリ | 追跡した座標から継ぎ目のずれと重なり幅を測り、比較動画の実際の拡大率を確認 |
 | [hair_audit.py](skills/live2d-creator/scripts/hair_audit.py) | Python 3.10+ 標準ライブラリ | [髪の動きを検証](skills/live2d-creator/references/hair.md)。根元・中間・毛先で頭の回転と物理演算の出力に対する反応を個別に測定 |
