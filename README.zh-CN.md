@@ -1,4 +1,4 @@
-# live2D-creator　[v1.3.0](https://github.com/beyondctx2009/live2D-creator/releases/tag/v1.3.0)
+# live2D-creator　[v1.4.0](https://github.com/beyondctx2009/live2D-creator/releases/tag/v1.4.0)
 
 [English](README.md) · [繁體中文](README.zh-TW.md) · **简体中文** · [日本語](README.ja.md)
 
@@ -50,6 +50,8 @@ https://github.com/beyondctx2009/live2D-creator/tree/main/skills/live2d-creator
 层数按单套角色估算。分别统计结构拆件和可动细节，另计替换手势与换装。升级前后用相同输入比较动作，不能只靠增加高光、物理组或参数提升档位。
 
 绑定前先隐藏刘海、侧发和手，检查下方的额头、脸颊和下颌，再逐件叠回原图对照。旗舰版需保留这组检查图和动态验收记录。
+
+制作[立体转头](skills/live2d-creator/references/turn.md)时，助手会以双眼各自的初始宽度为基准，跟踪鼻尖、嘴唇中心和下巴。先单独测试左右转头，再加入歪头、眨眼和说话。
 
 ## 服装可以单独设置
 

@@ -1,4 +1,4 @@
-# live2D-creator　[v1.3.0](https://github.com/beyondctx2009/live2D-creator/releases/tag/v1.3.0)
+# live2D-creator　[v1.4.0](https://github.com/beyondctx2009/live2D-creator/releases/tag/v1.4.0)
 
 [English](README.md) · **繁體中文** · [简体中文](README.zh-CN.md) · [日本語](README.ja.md)
 
@@ -50,6 +50,8 @@ https://github.com/beyondctx2009/live2D-creator/tree/main/skills/live2d-creator
 層數以單套角色估算。分列結構拆件和可動細節，另計替換手勢與換裝。升級前後用相同輸入比較動作，不能只靠增加高光、物理群組或參數升檔。
 
 綁定前先隱藏瀏海、側髮和手，檢查底下的額頭、臉頰和下顎，再逐件疊回原圖比對。旗艦版須保留這組檢查圖與動態驗收紀錄。
+
+製作[立體轉頭](skills/live2d-creator/references/turn.md)時，助手會以兩眼各自的中立寬度為基準，追蹤鼻尖、唇中和下巴。先單獨測左右轉，再加入歪頭、眨眼和說話。
 
 ## 服裝可以獨立設定
 

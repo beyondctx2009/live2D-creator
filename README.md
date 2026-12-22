@@ -1,4 +1,4 @@
-# live2D-creator　[v1.3.0](https://github.com/beyondctx2009/live2D-creator/releases/tag/v1.3.0)
+# live2D-creator　[v1.4.0](https://github.com/beyondctx2009/live2D-creator/releases/tag/v1.4.0)
 
 **English** · [繁體中文](README.zh-TW.md) · [简体中文](README.zh-CN.md) · [日本語](README.ja.md)
 
@@ -50,6 +50,8 @@ If you haven’t picked a level, the agent reviews your artwork or concept, reco
 Plan for one base look. Report structural parts and moving details separately, then list alternate gestures and outfits. Verify motion with matching inputs before and after an upgrade. Extra highlights, physics groups or parameters alone cannot establish a quality tier.
 
 Before rigging, hide the fringe, side locks and hands. Check the forehead, cheeks and jaw underneath, then restore each part and compare with the original. For a flagship build, keep these images with the motion review.
+
+For [head turns](skills/live2d-creator/references/turn.md), the agent checks each eye against its own resting width and tracks the nose, mouth and chin. It tests left and right turns in isolation before adding head tilt, blinking and speech.
 
 ## Choose the outfit separately
 

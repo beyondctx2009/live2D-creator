@@ -1,4 +1,4 @@
-# live2D-creator　[v1.3.0](https://github.com/beyondctx2009/live2D-creator/releases/tag/v1.3.0)
+# live2D-creator　[v1.4.0](https://github.com/beyondctx2009/live2D-creator/releases/tag/v1.4.0)
 
 [English](README.md) · [繁體中文](README.zh-TW.md) · [简体中文](README.zh-CN.md) · **日本語**
 
@@ -50,6 +50,8 @@ https://github.com/beyondctx2009/live2D-creator/tree/main/skills/live2d-creator
 レイヤー数は基本衣装一着分の目安です。主要パーツと動く細部を分け、差し替え用の手や衣装は別に数えます。アップグレード前後の動きを同じ入力で比べます。ハイライトや物理グループ、パラメータの数だけでは品質を判定できません。
 
 リギングの前に前髪、横髪、手を非表示にし、隠れていた額、頬、あごを確認します。パーツを一つずつ戻して原画と見比べ、最上位のプランでは確認用の画像と動作テストの記録を残します。
+
+[顔の向きの調整](skills/live2d-creator/references/turn.md)では、左右の目幅をそれぞれ基準のポーズと比較し、鼻先、唇の中央、あごの動きを確認します。まず左右の振り向きだけを試し、次に首の傾き、まばたき、口の動きを組み合わせます。
 
 ## 衣装を個別に設定する
 

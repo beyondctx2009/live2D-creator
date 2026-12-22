@@ -1,8 +1,8 @@
 ---
 name: live2d-creator
 metadata:
-  version: "1.3.0"
-description: 從角色立繪、分層 PSD 或文字設定製作與升級 Live2D V皮。依角色和用途推薦拆件檔位，讓使用者選擇細緻度。用於 VTuber 拆件補畫、動態破圖排查、貼圖拼接黑線與透明邊緣滲色修正、後髮不跟頭與髮束物理修正、新舊模型對比影片、PhotoCraft、PSD2Live、表情與物理綁定、VTube Studio 快捷鍵和模型交付。支援 ChatGPT、Gemini 生圖或使用者指定的替代工具。
+  version: "1.4.0"
+description: 從角色立繪、分層 PSD 或文字設定製作與升級 Live2D V皮。依角色和用途推薦拆件檔位，讓使用者選擇細緻度。用於 VTuber 拆件補畫、臉部立體轉向綁定、動態破圖排查、貼圖拼接黑線與透明邊緣滲色修正、後髮不跟頭與髮束物理修正、新舊模型對比影片、PhotoCraft、PSD2Live、表情與物理綁定、VTube Studio 快捷鍵和模型交付。支援 ChatGPT、Gemini 生圖或使用者指定的替代工具。
 ---
 
 # live2D-creator
@@ -14,6 +14,8 @@ description: 從角色立繪、分層 PSD 或文字設定製作與升級 Live2D 
 遇到「只有臉在動」、後髮停在肩上、髮髻或鬢髮脫節時，依[髮束連動檢查](references/hair.md)分開測轉頭、身體和物理輸出。
 
 從立繪拆件、重製轉頭或製作旗艦版時，先做[拆件與補畫驗收](references/reveal.md)。交出隱藏前景的證據，必要時用 [reveal_audit.py](scripts/reveal_audit.py) 驗證底圖覆蓋。驗收通過才批次綁定。層數與固定像素擴邊不能代替補畫。
+
+新建或調整轉頭、左右轉臉像紙片、眼睛拉伸或下巴停住時，依[立體轉向綁定與驗收](references/turn.md)按檔位建立輪廓、五官透視和遮擋。先隔離左右轉，再測斜向、眨眼與回位。有固定視角量測時用 [turn_audit.py](scripts/turn_audit.py) 比對各眼與下巴。
 
 遇到「動起來才破圖」時，直接進入[動態接縫檢查](references/seams.md)。先重播問題動作，分辨該接合的線稿與可相對滑動的遮擋面。只做新舊對比時，依[對比影片](references/production.md#對比影片)查核版本、取景與放大倍率，沿用既有模型。
 
