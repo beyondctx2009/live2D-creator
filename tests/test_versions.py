@@ -10,7 +10,24 @@ sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "skills/live2d-crea
 from vts import pack, skill_version
 
 
+root = Path(__file__).resolve().parents[1]
+
+
 class VersionTest(unittest.TestCase):
+    def test_readmes_match_the_skill(self):
+        skill = root / "skills/live2d-creator"
+        tools = [p.name for p in (skill / "scripts").iterdir() if p.suffix in (".py", ".ps1", ".java")]
+        readmes = list(root.glob("README*.md"))
+        self.assertEqual(len(readmes), 4)
+        for path in readmes:
+            text = path.read_text(encoding="utf-8")
+            self.assertIn(f"/releases/tag/v{skill_version()})", text.splitlines()[0], path.name)
+            for name in tools:
+                self.assertIn(f"(skills/live2d-creator/scripts/{name})", text, path.name)
+        entry = (skill / "SKILL.md").read_text(encoding="utf-8")
+        for guide in (skill / "references").glob("*.md"):
+            self.assertIn(f"(references/{guide.name}", entry)
+
     def test_creation_and_repack(self):
         with tempfile.TemporaryDirectory() as tmp:
             folder = Path(tmp)

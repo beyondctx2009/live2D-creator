@@ -1,4 +1,4 @@
-# live2D-creator　[v1.4.0](https://github.com/beyondctx2009/live2D-creator/releases/tag/v1.4.0)
+# live2D-creator　[v1.5.0](https://github.com/beyondctx2009/live2D-creator/releases/tag/v1.5.0)
 
 [English](README.md) · **繁體中文** · [简体中文](README.zh-CN.md) · [日本語](README.ja.md)
 
@@ -53,6 +53,8 @@ https://github.com/beyondctx2009/live2D-creator/tree/main/skills/live2d-creator
 
 製作[立體轉頭](skills/live2d-creator/references/turn.md)時，助手會以兩眼各自的中立寬度為基準，追蹤鼻尖、唇中和下巴。先單獨測左右轉，再加入歪頭、眨眼和說話。
 
+拆[眼睛](skills/live2d-creator/references/eyes.md)前，助手會先確認瞳孔形狀，例如龍或貓的豎瞳。完成後逐格檢查眨眼，找出消失的瀏海和雙重殘影。
+
 ## 服裝可以獨立設定
 
 拆件檔位、畫質、服裝設計和換裝功能可以分開選。新模型預設一套衣服，袖子和飾品仍可獨立擺動。需要特寫時，Agent 會檢查原圖和匯出貼圖中單眼的像素寬度，並固定身體測試轉頭。
@@ -75,7 +77,7 @@ https://github.com/beyondctx2009/live2D-creator/tree/main/skills/live2d-creator
 
 | 工具 | 執行環境 | 用途 |
 | --- | --- | --- |
-| [split.ps1](skills/live2d-creator/scripts/split.ps1) | PowerShell 7 和 [PhotoCraft](https://github.com/storytold/photocraft) CLI | 依照為角色繪製的多邊形選區拆分 PSD 圖層 |
+| [split.ps1](skills/live2d-creator/scripts/split.ps1) | PowerShell 7.3+ 和 [PhotoCraft](https://github.com/storytold/photocraft) CLI | 依照為角色繪製的多邊形選區拆分 PSD 圖層 |
 | [Export.java](skills/live2d-creator/scripts/Export.java) | Windows 版 [PSD2Live](https://github.com/tsunehimatoi/psd2live) 3.8.3 和相容的 JDK | 匯出基礎模型，供後續在可編輯專案中細修綁定 |
 | [vts.py](skills/live2d-creator/scripts/vts.py) | Python 3.10 以上的標準函式庫 | 檢查檔案引用，將執行所需的素材打包成 ZIP |
 | [rig_audit.py](skills/live2d-creator/scripts/rig_audit.py) | Python 3.10 以上的標準函式庫 | 比較參數 ID、物理輸出、追蹤輸入與選填的圖層清單 |
@@ -83,6 +85,8 @@ https://github.com/beyondctx2009/live2D-creator/tree/main/skills/live2d-creator
 | [seam_audit.py](skills/live2d-creator/scripts/seam_audit.py) | Python 3.10+ · Pillow · NumPy | 標記連號 PNG 中的硬邊、疑似裂縫與突變，供[逐幀複查](skills/live2d-creator/references/seams.md) |
 | [motion_audit.py](skills/live2d-creator/scripts/motion_audit.py) | Python 3.10+ 標準函式庫 | 用追蹤座標檢查接點偏移、遮擋餘量及對比影片的實際放大倍率 |
 | [hair_audit.py](skills/live2d-creator/scripts/hair_audit.py) | Python 3.10+ 標準函式庫 | [檢查髮束連動](skills/live2d-creator/references/hair.md)，分開量測髮根、中段和髮尾對轉頭與物理輸出的反應 |
+| [turn_audit.py](skills/live2d-creator/scripts/turn_audit.py) | Python 3.10+ 標準函式庫 | [比較轉頭](skills/live2d-creator/references/turn.md)時的兩眼寬度，以及鼻尖、唇中和下巴的位移 |
+| [blink_audit.py](skills/live2d-creator/scripts/blink_audit.py) | Python 3.10+ · Pillow · NumPy | [逐格檢查眨眼](skills/live2d-creator/references/eyes.md)，找出被蓋掉的瀏海和半透明重疊的眼睛 |
 | [atlas_bleed.ps1](skills/live2d-creator/scripts/atlas_bleed.ps1) | Windows · PowerShell 7 | [排查縮小後的拼接黑線](skills/live2d-creator/references/atlas.md)，將邊緣顏色延伸至全透明區並另存 PNG |
 
 請自備角色素材、軟體及需要的服務帳號。打包後請在 VTube Studio 實測追蹤、快捷鍵和物理效果。

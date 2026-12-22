@@ -42,5 +42,6 @@ python scripts/hair_audit.py poses.json --follow root middle end --swing middle 
 ```
 
 - `face` 是轉頭參照。預設檢查 `root` 跟頭和 `end` 回擺。用 `--follow` 和 `--swing` 指定有對應動作的區域，例如把前髮 `front` 加入跟頭清單。只檢查跟頭時在指令最後加空的 `--swing`。
+- `follow_ratio` 是各區位移除以臉部位移。預設低於 0.05 時標示 `weak head follow`，用 `--min-follow` 調整。髮根應接近臉部位移，可單獨檢查並設較高門檻，例如 `--follow root --min-follow 0.4`。
 - `--epsilon` 預設 0.5 像素，依取景及量測雜訊調整。只有衣領在該姿勢預期固定時才設 `--collar-limit`。範例的 1 像素適用於這份示意資料。
 - `review` 列出需要複查的區域。加上 `--fail-on-review` 時有警示回傳 1，輸入錯誤回傳 2。工具只讀座標，不會載入 MOC3。位移量無法判斷方向、延遲、接縫或美感。另記人工回放、VTube Studio 實載和攝影機追蹤的結果，未測項目明列。
