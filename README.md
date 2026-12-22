@@ -1,4 +1,4 @@
-# live2D-creator　[v1.4.0](https://github.com/beyondctx2009/live2D-creator/releases/tag/v1.4.0)
+# live2D-creator　[v1.5.0](https://github.com/beyondctx2009/live2D-creator/releases/tag/v1.5.0)
 
 **English** · [繁體中文](README.zh-TW.md) · [简体中文](README.zh-CN.md) · [日本語](README.ja.md)
 
@@ -53,6 +53,8 @@ Before rigging, hide the fringe, side locks and hands. Check the forehead, cheek
 
 For [head turns](skills/live2d-creator/references/turn.md), the agent checks each eye against its own resting width and tracks the nose, mouth and chin. It tests left and right turns in isolation before adding head tilt, blinking and speech.
 
+Before splitting the [eyes](skills/live2d-creator/references/eyes.md), the agent confirms the pupil shape, such as vertical slits for a dragon or cat. It then steps through each blink to catch missing hair and double images.
+
 ## Choose the outfit separately
 
 Choose rig detail, image quality, clothing design and outfit switching independently. New models keep one outfit by default. Sleeves and accessories can still move. For close-ups, the agent checks how many pixels each eye gets in the source and the exported texture, then tests head turns with the torso held still.
@@ -75,7 +77,7 @@ Use [Live2D Cubism Editor](https://www.live2d.com/en/cubism/download/editor/) to
 
 | Tool | Requirements | Purpose |
 | --- | --- | --- |
-| [split.ps1](skills/live2d-creator/scripts/split.ps1) | PowerShell 7 and [PhotoCraft](https://github.com/storytold/photocraft) CLI | Split PSD layers using polygons drawn for your character |
+| [split.ps1](skills/live2d-creator/scripts/split.ps1) | PowerShell 7.3+ and [PhotoCraft](https://github.com/storytold/photocraft) CLI | Split PSD layers using polygons drawn for your character |
 | [Export.java](skills/live2d-creator/scripts/Export.java) | [PSD2Live](https://github.com/tsunehimatoi/psd2live) 3.8.3 on Windows and a compatible JDK | Export a base model for further rigging in the editable project |
 | [vts.py](skills/live2d-creator/scripts/vts.py) | Python 3.10+ standard library | Check file references and package the runtime assets as a ZIP |
 | [rig_audit.py](skills/live2d-creator/scripts/rig_audit.py) | Python 3.10+ standard library | Compare parameter IDs, physics outputs, tracking inputs and optional layer inventories |
@@ -83,6 +85,8 @@ Use [Live2D Cubism Editor](https://www.live2d.com/en/cubism/download/editor/) to
 | [seam_audit.py](skills/live2d-creator/scripts/seam_audit.py) | Python 3.10+ · Pillow · NumPy | Flag sharp color boundaries, possible gaps and sudden changes in numbered PNG frames for [visual review](skills/live2d-creator/references/seams.md) |
 | [motion_audit.py](skills/live2d-creator/scripts/motion_audit.py) | Python 3.10+ standard library | Use tracked points to check seam alignment, overlap and the actual zoom in comparison videos |
 | [hair_audit.py](skills/live2d-creator/scripts/hair_audit.py) | Python 3.10+ standard library | [Check hair motion](skills/live2d-creator/references/hair.md) with separate head turns and physics outputs at the roots, midsections and tips |
+| [turn_audit.py](skills/live2d-creator/scripts/turn_audit.py) | Python 3.10+ standard library | [Compare head turns](skills/live2d-creator/references/turn.md) using recorded eye widths and nose, mouth and chin positions |
+| [blink_audit.py](skills/live2d-creator/scripts/blink_audit.py) | Python 3.10+ · Pillow · NumPy | [Check blinks](skills/live2d-creator/references/eyes.md) frame by frame for covered hair and overlapping half-transparent eyes |
 | [atlas_bleed.ps1](skills/live2d-creator/scripts/atlas_bleed.ps1) | Windows · PowerShell 7 | [Check dark seams at stream size](skills/live2d-creator/references/atlas.md) and extend edge colors into fully transparent pixels in a new PNG |
 
 Bring your own artwork, software, and any required service accounts. Test tracking, hotkeys, and physics in VTube Studio after packaging.

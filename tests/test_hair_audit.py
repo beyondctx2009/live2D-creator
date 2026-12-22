@@ -26,13 +26,22 @@ class HairAuditTest(unittest.TestCase):
         poses["face"] = [0, 0]
         self.assertEqual(audit(poses, swing=[])["review"], ["face: no measurable head turn"])
 
+    def test_weak_follow(self):
+        poses = dict(face=[20, 0], root=[.6, 0], end=[4, 9])
+        report = audit(poses, follow=["root", "end"])
+        self.assertEqual(report["review"], ["root: weak head follow"])
+        self.assertEqual(report["follow_ratio"], dict(root=.03, end=.2))
+        self.assertEqual(audit(poses, min_follow=0)["review"], [])
+        self.assertEqual(len(audit(poses, follow=["root", "end"], min_follow=.5)["review"]), 2)
+
     def test_invalid_inputs(self):
         for sample in ([], [-1, 2], [True, 1], [float("inf"), 1], [[0, 1, 2]],
                        [[1, 2, 3, 4, 5, float("nan")]]):
             with self.assertRaises(ValueError):
                 measure(sample)
         for options in (dict(epsilon=-1), dict(collar_limit=1), dict(follow=["face"]),
-                        dict(swing=["missing"]), dict(collar_limit=float("nan"))):
+                        dict(swing=["missing"]), dict(min_follow=1.5),
+                        dict(min_follow=float("nan")), dict(collar_limit=float("nan"))):
             with self.assertRaises(ValueError):
                 audit(dict(face=[4, 0], root=[3, 0], end=[1, 2]), **options)
 

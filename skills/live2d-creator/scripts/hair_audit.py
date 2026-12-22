@@ -31,12 +31,15 @@ def measure(samples):
     return result
 
 
-def audit(data, follow=("root",), swing=("end",), epsilon=.5, collar_limit=None):
+def audit(data, follow=("root",), swing=("end",), epsilon=.5, collar_limit=None,
+          min_follow=.05):
     if not isinstance(data, dict) or "face" not in data:
         raise ValueError("Include a face reference")
     if not valid(epsilon) or epsilon < 0 or (collar_limit is not None and
                                            (not valid(collar_limit) or collar_limit < 0)):
         raise ValueError("Invalid pixel tolerance")
+    if not valid(min_follow) or not 0 <= min_follow <= 1:
+        raise ValueError("Expected a follow ratio between 0 and 1")
     required = set(follow) | set(swing)
     if not required or required.intersection({"face", "collar"}):
         raise ValueError("Select hair regions separately from face and collar")
@@ -47,19 +50,25 @@ def audit(data, follow=("root",), swing=("end",), epsilon=.5, collar_limit=None)
         raise ValueError("Missing regions: " + ", ".join(sorted(missing)))
     values = {key: measure(rows) for key, rows in data.items()}
     review = []
-    if values["face"][0] <= epsilon:
+    ratios = {}
+    face = values["face"][0]
+    if face <= epsilon:
         review.append("face: no measurable head turn")
     else:
         for key in dict.fromkeys(follow):
             turn, output = values[key]
             if turn <= epsilon:
                 review.append(key + (": output only" if output > epsilon else ": no head follow"))
+            elif turn < min_follow * face:
+                review.append(key + ": weak head follow")
+            ratios[key] = round(turn / face, 4)
     for key in dict.fromkeys(swing):
         if values[key][1] <= epsilon:
             review.append(key + ": no secondary response")
     if collar_limit is not None and values["collar"][0] > collar_limit:
         review.append("collar: moved with the head")
     return dict(review_only=True, epsilon_px=epsilon, collar_limit_px=collar_limit,
+                min_follow_ratio=min_follow, follow_ratio=ratios,
                 follow=list(follow), swing=list(swing), review=review,
                 p90_px={k: dict(head=round(v[0], 4), output=round(v[1], 4))
                         for k, v in values.items()})
@@ -72,11 +81,14 @@ def main():
     parser.add_argument("--swing", nargs="*", default=["end"], metavar="REGION")
     parser.add_argument("--epsilon", type=float, default=.5, help="Noise floor in output pixels")
     parser.add_argument("--collar-limit", type=float, help="Max collar displacement in pixels")
+    parser.add_argument("--min-follow", type=float, default=.05, metavar="RATIO",
+                        help="Least hair movement as a share of the face movement")
     parser.add_argument("--fail-on-review", action="store_true")
     args = parser.parse_args()
     try:
         data = json.loads(args.poses.read_text(encoding="utf-8-sig"))
-        report = audit(data, args.follow, args.swing, args.epsilon, args.collar_limit)
+        report = audit(data, args.follow, args.swing, args.epsilon, args.collar_limit,
+                       args.min_follow)
     except (OSError, ValueError, OverflowError) as exc:
         parser.error(str(exc))
     print(json.dumps(report, indent=2))
