@@ -1,4 +1,4 @@
-# live2D-creator　[v1.5.0](https://github.com/beyondctx2009/live2D-creator/releases/tag/v1.5.0)
+# live2D-creator　[v1.6.0](https://github.com/beyondctx2009/live2D-creator/releases/tag/v1.6.0)
 
 **English** · [繁體中文](README.zh-TW.md) · [简体中文](README.zh-CN.md) · [日本語](README.ja.md)
 
@@ -63,7 +63,7 @@ Choose rig detail, image quality, clothing design and outfit switching independe
 
 ## Artwork and image generation
 
-If your artwork is complete, skip image generation. For a new design or missing details, the assistant checks whether ChatGPT or Gemini can generate or edit images in your session. If the required tool is unavailable, it asks which alternative you prefer. You can also take a prompt to another image tool and return the result.
+If your artwork is complete, skip image generation. For a new design or missing details, the assistant uses any image tool available to it, such as the one built into your chat, Codex, Antigravity or a local ComfyUI. It can also paint small areas in PhotoCraft or another editor. If nothing suitable is available, it asks which tool you want to use. You can also take a prompt to another image tool and return the result.
 
 In a regular chat, attach the [skill instructions](skills/live2d-creator/SKILL.md) and [production guide](skills/live2d-creator/references/production.md), both written in Traditional Chinese, and ask the assistant to work in English. A chat can help plan the layers. Exporting a working model requires file access and the relevant production tools.
 
@@ -78,6 +78,7 @@ Use [Live2D Cubism Editor](https://www.live2d.com/en/cubism/download/editor/) to
 | Tool | Requirements | Purpose |
 | --- | --- | --- |
 | [split.ps1](skills/live2d-creator/scripts/split.ps1) | PowerShell 7.3+ and [PhotoCraft](https://github.com/storytold/photocraft) CLI | Split PSD layers using polygons drawn for your character |
+| [cutout.py](skills/live2d-creator/scripts/cutout.py) | Python 3.10+ · Pillow · NumPy · SciPy | [Cut clothing, hair and ornaments along their outlines](skills/live2d-creator/references/cloth.md) and fill what they covered from clean background plates |
 | [Export.java](skills/live2d-creator/scripts/Export.java) | [PSD2Live](https://github.com/tsunehimatoi/psd2live) 3.8.3 on Windows and a compatible JDK | Export a base model for further rigging in the editable project |
 | [vts.py](skills/live2d-creator/scripts/vts.py) | Python 3.10+ standard library | Check file references and package the runtime assets as a ZIP |
 | [rig_audit.py](skills/live2d-creator/scripts/rig_audit.py) | Python 3.10+ standard library | Compare parameter IDs, physics outputs, tracking inputs and optional layer inventories |
@@ -87,6 +88,8 @@ Use [Live2D Cubism Editor](https://www.live2d.com/en/cubism/download/editor/) to
 | [hair_audit.py](skills/live2d-creator/scripts/hair_audit.py) | Python 3.10+ standard library | [Check hair motion](skills/live2d-creator/references/hair.md) with separate head turns and physics outputs at the roots, midsections and tips |
 | [turn_audit.py](skills/live2d-creator/scripts/turn_audit.py) | Python 3.10+ standard library | [Compare head turns](skills/live2d-creator/references/turn.md) using recorded eye widths and nose, mouth and chin positions |
 | [blink_audit.py](skills/live2d-creator/scripts/blink_audit.py) | Python 3.10+ · Pillow · NumPy | [Check blinks](skills/live2d-creator/references/eyes.md) frame by frame for covered hair and overlapping half-transparent eyes |
+| [cloth_audit.py](skills/live2d-creator/scripts/cloth_audit.py) | Python 3.10+ standard library | [Check clothing motion](skills/live2d-creator/references/cloth.md) within your own tracking range for stiff parts, weak physics and layers that move as one |
+| [rest_audit.py](skills/live2d-creator/scripts/rest_audit.py) | Python 3.10+ · Pillow · NumPy · SciPy | [Compare the exported model at rest with the drawing](skills/live2d-creator/references/production.md#商用等級驗收表) and list lost shadows, scraps and holes with close-ups |
 | [atlas_bleed.ps1](skills/live2d-creator/scripts/atlas_bleed.ps1) | Windows · PowerShell 7 | [Check dark seams at stream size](skills/live2d-creator/references/atlas.md) and extend edge colors into fully transparent pixels in a new PNG |
 
 Bring your own artwork, software, and any required service accounts. Test tracking, hotkeys, and physics in VTube Studio after packaging.

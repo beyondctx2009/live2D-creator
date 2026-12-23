@@ -1,4 +1,4 @@
-# live2D-creator　[v1.5.0](https://github.com/beyondctx2009/live2D-creator/releases/tag/v1.5.0)
+# live2D-creator　[v1.6.0](https://github.com/beyondctx2009/live2D-creator/releases/tag/v1.6.0)
 
 [English](README.md) · [繁體中文](README.zh-TW.md) · [简体中文](README.zh-CN.md) · **日本語**
 
@@ -63,7 +63,7 @@ https://github.com/beyondctx2009/live2D-creator/tree/main/skills/live2d-creator
 
 ## 立ち絵と画像生成
 
-素材がそろっていれば、画像生成は省略できます。キャラクターデザインや描き足しが必要な場合は、現在の ChatGPT または Gemini で画像の生成・編集ができるか確認します。必要な機能が使えない場合は、代わりに使いたいツールをお尋ねします。アシスタントが用意したプロンプトを別のツールで使い、生成した画像をアップロードする方法もあります。
+素材がそろっていれば、画像生成は省略できます。キャラクターデザインや描き足しが必要な場合は、チャットの内蔵機能、Codex、Antigravity、ローカルの ComfyUI など、その環境で使える画像生成ツールを利用します。狭い範囲は PhotoCraft などのペイントソフトで直接描き足すこともできます。使えるツールが見つからない場合は、どれを使いたいかお尋ねします。アシスタントが用意したプロンプトを別のツールで使い、生成した画像をアップロードする方法もあります。
 
 通常のチャットでは、繁体字中国語で書かれた[スキルの指示書](skills/live2d-creator/SKILL.md)と[制作ガイド](skills/live2d-creator/references/production.md)を添付して、パーツ分けの計画を日本語で依頼できます。実際にモデルを書き出すには、ファイルにアクセスでき、制作ツールを実行できる環境が必要です。
 
@@ -78,6 +78,7 @@ https://github.com/beyondctx2009/live2D-creator/tree/main/skills/live2d-creator
 | ツール | 必要な環境 | 用途 |
 | --- | --- | --- |
 | [split.ps1](skills/live2d-creator/scripts/split.ps1) | PowerShell 7.3+ と [PhotoCraft](https://github.com/storytold/photocraft) CLI | キャラクターに合わせて指定した多角形の選択範囲で PSD のレイヤーを分割 |
+| [cutout.py](skills/live2d-creator/scripts/cutout.py) | Python 3.10+ · Pillow · NumPy · SciPy | [衣装・髪・飾りを輪郭に沿って切り分け](skills/live2d-creator/references/cloth.md)、隠れていた部分を前景のない下絵で補完 |
 | [Export.java](skills/live2d-creator/scripts/Export.java) | Windows 版 [PSD2Live](https://github.com/tsunehimatoi/psd2live) 3.8.3 と互換性のある JDK | ベースモデルを書き出し、編集用プロジェクトで動きを調整 |
 | [vts.py](skills/live2d-creator/scripts/vts.py) | Python 3.10 以降の標準ライブラリ | ファイルの参照先を確認し、実行に必要なデータを ZIP にまとめる |
 | [rig_audit.py](skills/live2d-creator/scripts/rig_audit.py) | Python 3.10 以降の標準ライブラリ | パラメータ ID、物理出力、トラッキング入力、任意のレイヤー一覧を比較 |
@@ -87,6 +88,8 @@ https://github.com/beyondctx2009/live2D-creator/tree/main/skills/live2d-creator
 | [hair_audit.py](skills/live2d-creator/scripts/hair_audit.py) | Python 3.10+ 標準ライブラリ | [髪の動きを検証](skills/live2d-creator/references/hair.md)。根元・中間・毛先で頭の回転と物理演算の出力に対する反応を個別に測定 |
 | [turn_audit.py](skills/live2d-creator/scripts/turn_audit.py) | Python 3.10+ 標準ライブラリ | [顔の向きを比較](skills/live2d-creator/references/turn.md)。左右の目幅と、鼻先・唇の中央・あごの移動量を確認 |
 | [blink_audit.py](skills/live2d-creator/scripts/blink_audit.py) | Python 3.10+ · Pillow · NumPy | [まばたきをコマごとに検査](skills/live2d-creator/references/eyes.md)し、隠れた前髪や半透明に重なった目を検出 |
+| [cloth_audit.py](skills/live2d-creator/scripts/cloth_audit.py) | Python 3.10+ 標準ライブラリ | [衣装の揺れを検査](skills/live2d-creator/references/cloth.md)。実際のトラッキング範囲で動かないパーツ、弱い物理演算、一枚の布のように同時に動くレイヤーを検出 |
+| [rest_audit.py](skills/live2d-creator/scripts/rest_audit.py) | Python 3.10+ · Pillow · NumPy · SciPy | [書き出したモデルの静止状態を原画と比較](skills/live2d-creator/references/production.md#商用等級驗收表)し、欠けた影、破片、穴を拡大画像付きで一覧表示 |
 | [atlas_bleed.ps1](skills/live2d-creator/scripts/atlas_bleed.ps1) | Windows · PowerShell 7 | [縮小時の黒い継ぎ目を調査](skills/live2d-creator/references/atlas.md)し、完全に透明な領域に輪郭の色を広げて別の PNG に保存 |
 
 素材、ソフトウェア、必要なサービスのアカウントは各自でご用意ください。パッケージ化した後は、VTube Studio でトラッキング、ホットキー、物理演算の動作を確認してください。
