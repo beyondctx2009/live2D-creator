@@ -90,6 +90,7 @@ https://github.com/beyondctx2009/live2D-creator/tree/main/skills/live2d-creator
 | [blink_audit.py](skills/live2d-creator/scripts/blink_audit.py) | Python 3.10+ · Pillow · NumPy | [まばたきをコマごとに検査](skills/live2d-creator/references/eyes.md)し、隠れた前髪や半透明に重なった目を検出 |
 | [cloth_audit.py](skills/live2d-creator/scripts/cloth_audit.py) | Python 3.10+ 標準ライブラリ | [衣装の揺れを検査](skills/live2d-creator/references/cloth.md)。実際のトラッキング範囲で動かないパーツ、弱い物理演算、一枚の布のように同時に動くレイヤーを検出 |
 | [rest_audit.py](skills/live2d-creator/scripts/rest_audit.py) | Python 3.10+ · Pillow · NumPy · SciPy | [書き出したモデルの静止状態を原画と比較](skills/live2d-creator/references/production.md#商用等級驗收表)し、欠けた影、破片、穴を拡大画像付きで一覧表示 |
+| [overlay_audit.py](skills/live2d-creator/scripts/overlay_audit.py) | Python 3.10+ · Pillow · NumPy · SciPy | [頬の赤みや影のレイヤーを検査](skills/live2d-creator/references/hands.md)し、書き出す前に硬い縁や髪へのはみ出しを検出 |
 | [atlas_bleed.ps1](skills/live2d-creator/scripts/atlas_bleed.ps1) | Windows · PowerShell 7 | [縮小時の黒い継ぎ目を調査](skills/live2d-creator/references/atlas.md)し、完全に透明な領域に輪郭の色を広げて別の PNG に保存 |
 
 素材、ソフトウェア、必要なサービスのアカウントは各自でご用意ください。パッケージ化した後は、VTube Studio でトラッキング、ホットキー、物理演算の動作を確認してください。

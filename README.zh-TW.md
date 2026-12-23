@@ -90,6 +90,7 @@ https://github.com/beyondctx2009/live2D-creator/tree/main/skills/live2d-creator
 | [blink_audit.py](skills/live2d-creator/scripts/blink_audit.py) | Python 3.10+ · Pillow · NumPy | [逐格檢查眨眼](skills/live2d-creator/references/eyes.md)，找出被蓋掉的瀏海和半透明重疊的眼睛 |
 | [cloth_audit.py](skills/live2d-creator/scripts/cloth_audit.py) | Python 3.10+ 標準函式庫 | [檢查衣服與配件的擺動](skills/live2d-creator/references/cloth.md)，在你的追蹤範圍內找出不動的部件、太弱的物理和整片同步的圖層 |
 | [rest_audit.py](skills/live2d-creator/scripts/rest_audit.py) | Python 3.10+ · Pillow · NumPy · SciPy | [比對匯出模型的靜止畫面與原稿](skills/live2d-creator/references/production.md#商用等級驗收表)，列出缺掉的影子、碎片與破洞並附近拍 |
+| [overlay_audit.py](skills/live2d-creator/scripts/overlay_audit.py) | Python 3.10+ · Pillow · NumPy · SciPy | [檢查腮紅與陰影圖層](skills/live2d-creator/references/hands.md)，在匯出前找出硬邊，以及溢到頭髮上的顏色 |
 | [atlas_bleed.ps1](skills/live2d-creator/scripts/atlas_bleed.ps1) | Windows · PowerShell 7 | [排查縮小後的拼接黑線](skills/live2d-creator/references/atlas.md)，將邊緣顏色延伸至全透明區並另存 PNG |
 
 請自備角色素材、軟體及需要的服務帳號。打包後請在 VTube Studio 實測追蹤、快捷鍵和物理效果。

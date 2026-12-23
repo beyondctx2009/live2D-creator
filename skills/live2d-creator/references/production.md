@@ -128,6 +128,8 @@ python scripts/vts.py ./Demo --zip ./Demo-v2-VTS.zip --model-version v2 --built-
 | 頭髮 | 髮根跟頭，髮尾晚回位 | [hair.md](hair.md)、`hair_audit.py` |
 | 衣服與配件 | 在使用者的追蹤範圍內，每個該動的部件在直播畫面擺動至少 1.5 像素，物理用到 25% 以上且不卡上限，不會整片同步 | [cloth.md](cloth.md)、`cloth_audit.py` |
 | 接縫與貼圖 | 直播尺寸無拼接線、黑邊、白邊 | [seams.md](seams.md)、[atlas.md](atlas.md) |
+| 表情 | 每個表情都看過匯出模型的算圖，腮紅與陰影沒有硬邊，也沒有蓋到瀏海 | [hands.md](hands.md#表情的柔邊)、`overlay_audit.py` |
+| 手部追蹤（選配） | 換手時沒有兩隻手同時半透明，各手勢與極端角度沒有破圖，方向經使用者用鏡頭確認 | [hands.md](hands.md) |
 | 相容 | 既有參數 ID、範圍、表情與快捷鍵不變，或列出差異 | `rig_audit.py`、`vts.py` |
 | 實機 | 在 VTube Studio 載入，用攝影機測轉頭、說話、急停和靜止 | 使用者或可操作的環境實測 |
 
