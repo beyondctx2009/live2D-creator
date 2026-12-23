@@ -135,7 +135,7 @@ python scripts/vts.py ./Demo --zip ./Demo-v2-VTS.zip --model-version v2 --built-
 
 回報所選檔位、實際匯入 PSD 的有效層數和各組動作的測試結果。若只有拆件規劃，標明估算值。超出參考範圍時說明原因，列出未完成或未測的動作。逐項核對可獨立控制的效果，不能只憑層數判定達標。
 
-1. 模型單獨放一個目錄。使用 Python 3.10 以上執行下列指令。只檢查標準模型及本流程的表情與動作熱鍵。自訂外掛和跨模型快捷鍵需另行核對。先看檔案清單，確認沒有私人資料。
+1. 模型單獨放一個目錄。使用 Python 3.10 以上執行下列指令。只檢查標準模型及本流程的表情與動作熱鍵。自訂外掛和跨模型快捷鍵需另行核對。VTube Studio 的螢幕按鈕只有 1 到 8 號，第九個以後的快捷鍵把 `ScreenButton` 設成 -1。超過 8 會讓快捷鍵設定頁在載入途中出錯，`vts.py` 會擋下。先看檔案清單，確認沒有私人資料。
    ```powershell
    python "$skill/scripts/vts.py" ./first-export
    python "$skill/scripts/vts.py" ./first-export --zip ./Demo-VTS.zip

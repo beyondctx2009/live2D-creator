@@ -68,6 +68,10 @@ def collect(folder):
         for hotkey in config.get("Hotkeys", []):
             if hotkey.get("File"):
                 asset(hotkey["File"], (".motion3.json", ".exp3.json"))
+            button = (hotkey.get("Triggers") or {}).get("ScreenButton") or -1
+            if button > 8:
+                raise ValueError(f"Hotkey {hotkey.get('Name')}: screen button {button}. "
+                                 "VTube Studio has buttons 1 to 8, use -1 for none")
     return model.removesuffix(".model3.json"), files
 
 
