@@ -68,6 +68,22 @@ class AuditTest(unittest.TestCase):
                     with self.assertRaisesRegex(ValueError, "1 to 8"):
                         collect(self.root)
 
+    def test_hand_gestures(self):
+        cases = (("", "", True), ("HandGesture_OK", "", True), ("HandGesture_OK", "HandGesture_Peace", True),
+                 ("HandGesture_Triangle", "HandGesture_Triangle", True), ("HandGesture_Triangle", "", True),
+                 ("OK", "", False), ("", "HandGesture_Heart", False),
+                 ("HandGesture_Triangle", "HandGesture_OK", False))
+        for left, right, good in cases:
+            hotkey = dict(Name="Heart", File="", HandGestureSettings=dict(GestureLeft=left, GestureRight=right))
+            self.write("test.vtube.json", dict(FileReferences=dict(Model="test.model3.json"),
+                                               Hotkeys=[hotkey]))
+            with self.subTest(left=left, right=right):
+                if good:
+                    collect(self.root)
+                else:
+                    with self.assertRaisesRegex(ValueError, "gesture"):
+                        collect(self.root)
+
     def test_layers(self):
         rows = [dict(id=k, category=k) for k in
                 ("structure", "detail", "variant", "gesture", "excluded")]
