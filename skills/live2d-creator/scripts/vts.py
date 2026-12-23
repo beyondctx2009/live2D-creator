@@ -7,6 +7,13 @@ from pathlib import Path
 from zipfile import ZipFile, ZIP_DEFLATED
 
 
+# Gesture IDs as VTube Studio 1.35.10 stores them in HandGestureSettings.
+ONE_HAND = {"HandGesture_" + name for name in (
+    "OK", "Peace", "ThumbsUp", "Rock", "Palm", "Pinky", "Pointing", "Three", "Four",
+    "MiddleFinger", "Tracked", "Untracked")}
+TWO_HANDS = {"HandGesture_Triangle", "HandGesture_IsForMe"}
+
+
 def collect(folder):
     root = Path(folder).resolve(strict=True)
     models = list(root.glob("*.model3.json"))
@@ -68,6 +75,19 @@ def collect(folder):
         for hotkey in config.get("Hotkeys", []):
             if hotkey.get("File"):
                 asset(hotkey["File"], (".motion3.json", ".exp3.json"))
+            button = (hotkey.get("Triggers") or {}).get("ScreenButton") or -1
+            if button > 8:
+                raise ValueError(f"Hotkey {hotkey.get('Name')}: screen button {button}. "
+                                 "VTube Studio has buttons 1 to 8, use -1 for none")
+            gesture = hotkey.get("HandGestureSettings") or {}
+            left, right = gesture.get("GestureLeft") or "", gesture.get("GestureRight") or ""
+            for value in filter(None, (left, right)):
+                if value not in ONE_HAND | TWO_HANDS:
+                    raise ValueError(f"Hotkey {hotkey.get('Name')}: unknown gesture {value}. "
+                                     "VTube Studio clears it without a message")
+            if left and right and left != right and {left, right} & TWO_HANDS:
+                raise ValueError(f"Hotkey {hotkey.get('Name')}: a two-handed gesture cannot be "
+                                 "combined with another one")
     return model.removesuffix(".model3.json"), files
 
 

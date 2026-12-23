@@ -6,6 +6,7 @@ import unittest
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "skills/live2d-creator/scripts"))
 from rig_audit import compare, inspect, partition
+from vts import collect
 
 
 class AuditTest(unittest.TestCase):
@@ -54,6 +55,34 @@ class AuditTest(unittest.TestCase):
         self.assertEqual(diff["added_parameter_ids"], ["C"])
         self.assertEqual(diff["removed_parameter_ids"], ["B"])
         self.assertTrue(after["review"])
+
+    def test_screen_buttons(self):
+        for button, good in ((-1, True), (1, True), (8, True), (9, False), (12, False)):
+            hotkey = dict(Name="Wave", File="", Triggers=dict(Trigger1="N1", ScreenButton=button))
+            self.write("test.vtube.json", dict(FileReferences=dict(Model="test.model3.json"),
+                                               Hotkeys=[hotkey]))
+            with self.subTest(button=button):
+                if good:
+                    collect(self.root)
+                else:
+                    with self.assertRaisesRegex(ValueError, "1 to 8"):
+                        collect(self.root)
+
+    def test_hand_gestures(self):
+        cases = (("", "", True), ("HandGesture_OK", "", True), ("HandGesture_OK", "HandGesture_Peace", True),
+                 ("HandGesture_Triangle", "HandGesture_Triangle", True), ("HandGesture_Triangle", "", True),
+                 ("OK", "", False), ("", "HandGesture_Heart", False),
+                 ("HandGesture_Triangle", "HandGesture_OK", False))
+        for left, right, good in cases:
+            hotkey = dict(Name="Heart", File="", HandGestureSettings=dict(GestureLeft=left, GestureRight=right))
+            self.write("test.vtube.json", dict(FileReferences=dict(Model="test.model3.json"),
+                                               Hotkeys=[hotkey]))
+            with self.subTest(left=left, right=right):
+                if good:
+                    collect(self.root)
+                else:
+                    with self.assertRaisesRegex(ValueError, "gesture"):
+                        collect(self.root)
 
     def test_layers(self):
         rows = [dict(id=k, category=k) for k in
