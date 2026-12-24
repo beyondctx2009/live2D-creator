@@ -125,6 +125,7 @@ python scripts/vts.py ./Demo --zip ./Demo-v2-VTS.zip --model-version v2 --built-
 | 底圖 | 全部物理參數推到 +1、−1 與交錯值時，沒有破洞、舊影或雙線 | 極值近拍 |
 | 還原 | 靜止畫面與原稿差異超過 24 階的像素少於 0.5%，且沒有大於 0.005% 的實心色塊（約為 1080 寬畫面上的 5×5 像素） | 重組圖與匯出模型各比一次，用 [rest_audit.py](../scripts/rest_audit.py)。刻意加上的閃光等用 `--ignore` 排除並註明 |
 | 臉 | 轉頭時鼻尖移動多於嘴、嘴多於下巴，回正無偏移，斜向加歪頭沒有翻面的三角形，眨眼無破圖 | [turn.md](turn.md)、[eyes.md](eyes.md)、`turn_audit.py`（量測前先定門檻）、`blink_audit.py` |
+| 穩定 | 每個參數從最小掃到最大，沒有部件突然消失，前後順序不跳動 | [turn.md](turn.md#角度上限與前後順序)、`range_audit.py` |
 | 頭髮 | 髮根跟頭，髮尾晚回位 | [hair.md](hair.md)、`hair_audit.py` |
 | 衣服與配件 | 在使用者的追蹤範圍內，每個該動的部件在直播畫面擺動至少 1.5 像素，物理用到 25% 以上且不卡上限，不會整片同步 | [cloth.md](cloth.md)、`cloth_audit.py` |
 | 接縫與貼圖 | 直播尺寸無拼接線、黑邊、白邊 | [seams.md](seams.md)、[atlas.md](atlas.md) |

@@ -1,4 +1,4 @@
-# live2D-creator　[v1.6.0](https://github.com/beyondctx2009/live2D-creator/releases/tag/v1.6.0)
+# live2D-creator　[v1.7.0](https://github.com/beyondctx2009/live2D-creator/releases/tag/v1.7.0)
 
 [English](README.md) · [繁體中文](README.zh-TW.md) · [简体中文](README.zh-CN.md) · **日本語**
 
@@ -87,6 +87,7 @@ https://github.com/beyondctx2009/live2D-creator/tree/main/skills/live2d-creator
 | [motion_audit.py](skills/live2d-creator/scripts/motion_audit.py) | Python 3.10+ 標準ライブラリ | 追跡した座標から継ぎ目のずれと重なり幅を測り、比較動画の実際の拡大率を確認 |
 | [hair_audit.py](skills/live2d-creator/scripts/hair_audit.py) | Python 3.10+ 標準ライブラリ | [髪の動きを検証](skills/live2d-creator/references/hair.md)。根元・中間・毛先で頭の回転と物理演算の出力に対する反応を個別に測定 |
 | [turn_audit.py](skills/live2d-creator/scripts/turn_audit.py) | Python 3.10+ 標準ライブラリ | [顔の向きを比較](skills/live2d-creator/references/turn.md)。左右の目幅と、鼻先・唇の中央・あごの移動量を確認 |
+| [range_audit.py](skills/live2d-creator/scripts/range_audit.py) | Python 3.10+ · NumPy · 各自で用意した Cubism Core | [書き出したモデルの全パラメータを走査](skills/live2d-creator/references/turn.md)し、突然消えるパーツや前後が入れ替わるパーツを探します。 |
 | [blink_audit.py](skills/live2d-creator/scripts/blink_audit.py) | Python 3.10+ · Pillow · NumPy | [まばたきをコマごとに検査](skills/live2d-creator/references/eyes.md)し、隠れた前髪や半透明に重なった目を検出 |
 | [cloth_audit.py](skills/live2d-creator/scripts/cloth_audit.py) | Python 3.10+ 標準ライブラリ | [衣装の揺れを検査](skills/live2d-creator/references/cloth.md)。実際のトラッキング範囲で動かないパーツ、弱い物理演算、一枚の布のように同時に動くレイヤーを検出 |
 | [rest_audit.py](skills/live2d-creator/scripts/rest_audit.py) | Python 3.10+ · Pillow · NumPy · SciPy | [書き出したモデルの静止状態を原画と比較](skills/live2d-creator/references/production.md#商用等級驗收表)し、欠けた影、破片、穴を拡大画像付きで一覧表示 |

@@ -1,7 +1,7 @@
 ---
 name: live2d-creator
 metadata:
-  version: "1.6.0"
+  version: "1.7.0"
 description: 從角色立繪、分層 PSD 或文字設定製作與升級 Live2D V皮。依角色和用途推薦拆件檔位，讓使用者選擇細緻度。用於 VTuber 拆件補畫、臉部立體轉向綁定、龍瞳等瞳孔與眼色修改、眨眼破圖、動態破圖排查、貼圖拼接黑線與透明邊緣滲色修正、後髮不跟頭與髮束物理修正、衣服裙襬袖子與配件不會動、網路攝影機手部動補、沿輪廓拆件與乾淨底圖補畫、新舊模型對比影片、PhotoCraft、PSD2Live、表情與物理綁定、VTube Studio 快捷鍵和模型交付。生圖補畫可用環境中任何可用的工具。
 ---
 
@@ -18,6 +18,8 @@ description: 從角色立繪、分層 PSD 或文字設定製作與升級 Live2D 
 從立繪拆件、重製轉頭或製作旗艦版時，先做[拆件與補畫驗收](references/reveal.md)。交出隱藏前景的證據，必要時用 [reveal_audit.py](scripts/reveal_audit.py) 驗證底圖覆蓋。驗收通過才批次綁定。層數與固定像素擴邊不能代替補畫。
 
 新建或調整轉頭、左右轉臉像紙片、眼睛拉伸或下巴停住時，依[立體轉向綁定與驗收](references/turn.md)按檔位建立輪廓、五官透視和遮擋。先隔離左右轉，再測斜向、眨眼與回位。有固定視角量測時用 [turn_audit.py](scripts/turn_audit.py) 比對各眼與下巴。
+
+臉或頭在某個角度整片消失、後髮突然跳到臉前面，或調整過參數範圍時，依[角度上限與前後順序](references/turn.md#角度上限與前後順序)處理。每次匯出後用 [range_audit.py](scripts/range_audit.py) 掃過全部參數。
 
 新建眼睛、修改瞳孔或眼色，或眨眼時瀏海消失、出現雙重殘影時，依[眼睛拆件與眨眼驗收](references/eyes.md)確認瞳孔形狀、分層與遮罩。有眨眼連號圖時用 [blink_audit.py](scripts/blink_audit.py) 檢查。
 
@@ -89,5 +91,5 @@ description: 從角色立繪、分層 PSD 或文字設定製作與升級 Live2D 
 2. 在新版本目錄保存原圖與中間檔。建立「部件、父層、轉軸、遮罩、輸入、輸出、極值驗收」表。沿實際輪廓拆件，先做[遮擋測試](references/seams.md#拆件前後的遮擋測試)。移開前景後，會露出的底圖要完整且無殘影。若缺底圖，先補畫並疊回比對，再批次綁定。衣服、髮束與配件用 [cutout.py](scripts/cutout.py)。使用 PhotoCraft 時可用 [split.ps1](scripts/split.ps1) 套用逐圖制定的拆件座標。
 3. 可用 [Export.java](scripts/Export.java) 配合 PSD2Live 3.8.3 或使用圖形介面匯出初版，檢查實際網格、變形器、參數 ID 和範圍。把缺少的關節、遮罩和物理補進可編輯工程，再匯出執行檔。需要特殊動作時分開設定追蹤輸入、物理輸出和快捷鍵，保留清除表情的操作。
 4. 有分段髮束時，逐束驗收髮根、中段和髮尾的轉頭跟隨與急停回擺。有座標時用 [hair_audit.py](scripts/hair_audit.py) 依[髮束連動檢查](references/hair.md)量測。按[動態接縫檢查](references/seams.md)驗收待機、切換中間幀、回位和多軸極值。各檔位都要[逐格驗收眨眼](references/eyes.md#驗收)。用 [seam_audit.py](scripts/seam_audit.py) 查連號 PNG，有座標時用 [motion_audit.py](scripts/motion_audit.py) 查接點與遮擋餘量。回看可疑幀及前後動作。在近拍與實際直播尺寸比對相同姿勢。依問題來源修正貼圖、原畫或綁定，再載入並重播同一段。仍看得見或無法驗證時，標出受影響的動作與幀號，保留為待修或待驗版本。
-5. 用 [vts.py](scripts/vts.py) 檢查引用和打包。另用 Core 或可用的檢視器逐項測試，保留證據。分開說明檔案檢查、離線播放、VTube Studio 實載與實機追蹤。沒做過的測試明確列出。
+5. 用 [vts.py](scripts/vts.py) 檢查引用和打包，用 [range_audit.py](scripts/range_audit.py) 確認沒有部件會突然消失或換位。另用 Core 或可用的檢視器逐項測試，保留證據。分開說明檔案檢查、離線播放、VTube Studio 實載與實機追蹤。沒做過的測試明確列出。
 6. 提供執行包、可編輯來源、預覽、按鍵與安裝方式。只有在授權安裝時才複製到確認過的 Live2DModels，使用新資料夾並逐檔核對。不要發布使用者的素材、憑證或個人路徑。

@@ -1,4 +1,4 @@
-# live2D-creator　[v1.6.0](https://github.com/beyondctx2009/live2D-creator/releases/tag/v1.6.0)
+# live2D-creator　[v1.7.0](https://github.com/beyondctx2009/live2D-creator/releases/tag/v1.7.0)
 
 **English** · [繁體中文](README.zh-TW.md) · [简体中文](README.zh-CN.md) · [日本語](README.ja.md)
 
@@ -87,6 +87,7 @@ Use [Live2D Cubism Editor](https://www.live2d.com/en/cubism/download/editor/) to
 | [motion_audit.py](skills/live2d-creator/scripts/motion_audit.py) | Python 3.10+ standard library | Use tracked points to check seam alignment, overlap and the actual zoom in comparison videos |
 | [hair_audit.py](skills/live2d-creator/scripts/hair_audit.py) | Python 3.10+ standard library | [Check hair motion](skills/live2d-creator/references/hair.md) with separate head turns and physics outputs at the roots, midsections and tips |
 | [turn_audit.py](skills/live2d-creator/scripts/turn_audit.py) | Python 3.10+ standard library | [Compare head turns](skills/live2d-creator/references/turn.md) using recorded eye widths and nose, mouth and chin positions |
+| [range_audit.py](skills/live2d-creator/scripts/range_audit.py) | Python 3.10+ · NumPy · your own Cubism Core | [Sweep every parameter](skills/live2d-creator/references/turn.md) of the exported model for parts that suddenly vanish or change places. |
 | [blink_audit.py](skills/live2d-creator/scripts/blink_audit.py) | Python 3.10+ · Pillow · NumPy | [Check blinks](skills/live2d-creator/references/eyes.md) frame by frame for covered hair and overlapping half-transparent eyes |
 | [cloth_audit.py](skills/live2d-creator/scripts/cloth_audit.py) | Python 3.10+ standard library | [Check clothing motion](skills/live2d-creator/references/cloth.md) within your own tracking range for stiff parts, weak physics and layers that move as one |
 | [rest_audit.py](skills/live2d-creator/scripts/rest_audit.py) | Python 3.10+ · Pillow · NumPy · SciPy | [Compare the exported model at rest with the drawing](skills/live2d-creator/references/production.md#商用等級驗收表) and list lost shadows, scraps and holes with close-ups |

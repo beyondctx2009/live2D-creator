@@ -1,4 +1,4 @@
-# live2D-creator　[v1.6.0](https://github.com/beyondctx2009/live2D-creator/releases/tag/v1.6.0)
+# live2D-creator　[v1.7.0](https://github.com/beyondctx2009/live2D-creator/releases/tag/v1.7.0)
 
 [English](README.md) · [繁體中文](README.zh-TW.md) · **简体中文** · [日本語](README.ja.md)
 
@@ -87,6 +87,7 @@ https://github.com/beyondctx2009/live2D-creator/tree/main/skills/live2d-creator
 | [motion_audit.py](skills/live2d-creator/scripts/motion_audit.py) | Python 3.10+ 标准库 | 用跟踪坐标检查接缝偏移、遮挡余量及对比视频的实际放大倍率 |
 | [hair_audit.py](skills/live2d-creator/scripts/hair_audit.py) | Python 3.10+ 标准库 | [检查发束联动](skills/live2d-creator/references/hair.md)，分别测量发根、中段和发梢对转头与物理输出的响应 |
 | [turn_audit.py](skills/live2d-creator/scripts/turn_audit.py) | Python 3.10+ 标准库 | [比较转头](skills/live2d-creator/references/turn.md)时的双眼宽度，以及鼻尖、嘴唇中心和下巴的位移 |
+| [range_audit.py](skills/live2d-creator/scripts/range_audit.py) | Python 3.10+ · NumPy · 自备 Cubism Core | [扫过导出模型的每个参数](skills/live2d-creator/references/turn.md)，找出会突然消失或前后跳动的部件。 |
 | [blink_audit.py](skills/live2d-creator/scripts/blink_audit.py) | Python 3.10+ · Pillow · NumPy | [逐帧检查眨眼](skills/live2d-creator/references/eyes.md)，找出被遮住的刘海和半透明重叠的眼睛 |
 | [cloth_audit.py](skills/live2d-creator/scripts/cloth_audit.py) | Python 3.10+ 标准库 | [检查衣服与配件的摆动](skills/live2d-creator/references/cloth.md)，在你的跟踪范围内找出不动的部件、太弱的物理和整片同步的图层 |
 | [rest_audit.py](skills/live2d-creator/scripts/rest_audit.py) | Python 3.10+ · Pillow · NumPy · SciPy | [对比导出模型的静止画面与原稿](skills/live2d-creator/references/production.md#商用等級驗收表)，列出缺失的影子、碎片与破洞并附近拍 |
