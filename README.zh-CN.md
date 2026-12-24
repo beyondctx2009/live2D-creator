@@ -1,4 +1,4 @@
-# live2D-creator　[v1.7.0](https://github.com/beyondctx2009/live2D-creator/releases/tag/v1.7.0)
+# live2D-creator　[v1.8.0](https://github.com/beyondctx2009/live2D-creator/releases/tag/v1.8.0)
 
 [English](README.md) · [繁體中文](README.zh-TW.md) · **简体中文** · [日本語](README.ja.md)
 
@@ -91,6 +91,7 @@ https://github.com/beyondctx2009/live2D-creator/tree/main/skills/live2d-creator
 | [blink_audit.py](skills/live2d-creator/scripts/blink_audit.py) | Python 3.10+ · Pillow · NumPy | [逐帧检查眨眼](skills/live2d-creator/references/eyes.md)，找出被遮住的刘海和半透明重叠的眼睛 |
 | [cloth_audit.py](skills/live2d-creator/scripts/cloth_audit.py) | Python 3.10+ 标准库 | [检查衣服与配件的摆动](skills/live2d-creator/references/cloth.md)，在你的跟踪范围内找出不动的部件、太弱的物理和整片同步的图层 |
 | [rest_audit.py](skills/live2d-creator/scripts/rest_audit.py) | Python 3.10+ · Pillow · NumPy · SciPy | [对比导出模型的静止画面与原稿](skills/live2d-creator/references/production.md#商用等級驗收表)，列出缺失的影子、碎片与破洞并附近拍 |
+| [speck_audit.py](skills/live2d-creator/scripts/speck_audit.py) | Python 3.10+ · Pillow · NumPy · SciPy | [对比新旧版的同一组姿势](skills/live2d-creator/references/production.md#還原與動態要一起過)，找出只在摆动时才出现的碎点和撕裂边缘 |
 | [overlay_audit.py](skills/live2d-creator/scripts/overlay_audit.py) | Python 3.10+ · Pillow · NumPy · SciPy | [检查腮红与阴影图层](skills/live2d-creator/references/hands.md)，在导出前找出硬边，以及溢到头发上的颜色 |
 | [atlas_bleed.ps1](skills/live2d-creator/scripts/atlas_bleed.ps1) | Windows · PowerShell 7 | [排查缩小后的拼接黑线](skills/live2d-creator/references/atlas.md)，将边缘颜色延伸至全透明区域并另存为 PNG |
 

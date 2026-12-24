@@ -1,7 +1,7 @@
 ---
 name: live2d-creator
 metadata:
-  version: "1.7.0"
+  version: "1.8.0"
 description: 從角色立繪、分層 PSD 或文字設定製作與升級 Live2D V皮。依角色和用途推薦拆件檔位，讓使用者選擇細緻度。用於 VTuber 拆件補畫、臉部立體轉向綁定、龍瞳等瞳孔與眼色修改、眨眼破圖、動態破圖排查、貼圖拼接黑線與透明邊緣滲色修正、後髮不跟頭與髮束物理修正、衣服裙襬袖子與配件不會動、網路攝影機手部動補、沿輪廓拆件與乾淨底圖補畫、新舊模型對比影片、PhotoCraft、PSD2Live、表情與物理綁定、VTube Studio 快捷鍵和模型交付。生圖補畫可用環境中任何可用的工具。
 ---
 
@@ -13,7 +13,7 @@ description: 從角色立繪、分層 PSD 或文字設定製作與升級 Live2D 
 
 遇到「只有臉在動」、後髮停在肩上、髮髻或鬢髮脫節時，依[髮束連動檢查](references/hair.md)分開測轉頭、身體和物理輸出。
 
-使用者覺得衣服、配件或胸口不會動、像黏在同一層，或要拆出可擺動的裙子、袖子、流蘇時，依[衣服與配件](references/cloth.md)先分辨是拆件、綁定還是物理的問題。用生圖做乾淨底圖，用 [cutout.py](scripts/cutout.py) 沿輪廓拆件，用 [cloth_audit.py](scripts/cloth_audit.py) 量實際擺動，匯出後用 [rest_audit.py](scripts/rest_audit.py) 找缺掉的影子與碎片。
+使用者覺得衣服、配件或胸口不會動、像黏在同一層，或要拆出可擺動的裙子、袖子、流蘇時，依[衣服與配件](references/cloth.md)先分辨是拆件、綁定還是物理的問題。用生圖做乾淨底圖，用 [cutout.py](scripts/cutout.py) 沿輪廓拆件，用 [cloth_audit.py](scripts/cloth_audit.py) 量實際擺動，匯出後用 [rest_audit.py](scripts/rest_audit.py) 找缺掉的影子與碎片，再用 [speck_audit.py](scripts/speck_audit.py) 確認擺動時沒有留下碎屑。靜止差異與動態[要一起過](references/production.md#還原與動態要一起過)，不要為了數字逐像素改派圖層。
 
 從立繪拆件、重製轉頭或製作旗艦版時，先做[拆件與補畫驗收](references/reveal.md)。交出隱藏前景的證據，必要時用 [reveal_audit.py](scripts/reveal_audit.py) 驗證底圖覆蓋。驗收通過才批次綁定。層數與固定像素擴邊不能代替補畫。
 
